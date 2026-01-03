@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANAC INFOTECH PVT LTD - Courses</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(
+    135deg,
+    #f0f9ff,  /* Very light sky blue */
+    #e0f2fe,  /* Soft light blue */
+    #cffafe   /* Subtle cyan tint */
+  );
+            font-family: 'Roboto', sans-serif;
+
+
+        }
+
+        /* Course Card Styles (matching your screenshot exactly) */
+        .course-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: left;
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .course-logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            background: #f8f9fa;
+            padding: 10px;
+        }
+        .course-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #001F3F;
+            margin-bottom: 15px;
+        }
+        .course-desc {
+            color: #555;
+            flex-grow: 1;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .course-duration {
+            display: flex;
+            align-items: center;
+            color: #007BFF;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        .course-duration i {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+        .enroll-btn {
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 600;
+            width: fit-content;
+            transition: all 0.3s ease;
+        }
+        .enroll-btn:hover {
+            background: #001F3F;
+            transform: translateY(-3px);
+        }
+        .enroll-btn i {
+            margin-left: 10px;
+        }
+
+        /* Navbar minor tweaks */
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        /* Footer Styles (using Tailwind-like classes converted to proper Bootstrap + custom) */
+        .footer {
+            background-color: #111827;
+            color: white;
+            padding-top: 3rem;
+            padding-bottom: 2rem;
+        }
+        .footer-heading {
+            font-size: 1.125rem;
+            font-weight: bold;
+            color: #93c5fd;
+            margin-bottom: 1rem;
+        }
+        .location-title {
+            font-weight: bold;
+            color: white;
+            margin-bottom: 0.5rem;
+            margin-top: 1.5rem;
+        }
+        .location-address {
+            color: #d1d5db;
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        .contact-icon {
+            color: #60a5fa;
+            font-size: 1.1rem;
+            margin-right: 0.75rem;
+            margin-top: 0.25rem;
+        }
+        .contact-label {
+            font-weight: bold;
+            color: white;
+            font-size: 0.875rem;
+        }
+        .contact-link {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 0.875rem;
+        }
+        .contact-link:hover {
+            color: #60a5fa;
+        }
+        .quick-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .quick-link {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .quick-link:hover {
+            color: #60a5fa;
+        }
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background-color: #1f2937;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 0.75rem;
+            transition: all 0.3s ease;
+        }
+        .social-icons a:hover {
+            background-color: #2563eb;
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 1.5rem;
+            margin-top: 2rem;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+        .company-logo-box {
+            width: 50px;
+            height: 50px;
+            background-color: #2563eb;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            margin-right: 12px;
+        }
+        
+/* Footer Responsiveness */
+@media (max-width: 768px) {
+    .footer {
+        text-align: center;
+    }
+    
+    .footer .grid {
+        gap: 2rem;
+    }
+    
+    .contact-item {
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .contact-icon {
+        margin-right: 0.5rem;
+    }
+    
+    .social-icons {
+        justify-content: center;
+    }
+}
+
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top bg-white">
+        <div class="container">
+          
+  <img 
+  src="manaclogo.png" 
+  alt="Manac Infotech Logo" 
+  class="site-logo object-contain mr-3" 
+  style="height:60px; width:auto;">
+             
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active fw-bold text-primary" href="courses.html">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="testimonials.html">Testimonials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="placements.html">Placements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="aboutus.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- 
+  === Self-contained Three.js Glowing Orb Hero Section ===
+  Paste this entire block anywhere in your <body>.
+  It creates one full-height hero that doesn't break layout of other elements.
+-->
+
+<section class="orb-hero-section">
+  <div class="orb-hero-canvas" id="three-container"></div>
+  <div class="orb-hero-overlay"></div>
+
+  <div class="orb-hero-content">
+    <h1 class="orb-headline">Shape the Future</h1>
+  <p class="orb-subheadline">
+  Transform your career • Learn from experts   • Land your dream job
+</p>
+    <button class="orb-cta-btn" onclick="document.getElementById('courses').scrollIntoView({ behavior: 'smooth' });">
+  Begin Journey
+</button>
+  </div>
+</section>
+
+<style>
+  .orb-hero-section {
+    position: relative;
+    height: 100vh;
+    min-height: 680px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #000;
+    color: white;
+  }
+
+  .orb-hero-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .orb-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 30%, rgba(0, 40, 80, 0.4) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .orb-hero-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    pointer-events: none;
+    user-select: none;
+    padding: 0 5vw;
+    max-width: 1400px;
+  }
+
+  .orb-headline {
+    font-size: clamp(3.5rem, 13vw, 11rem);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin: 0 0 1.5rem;
+    background: linear-gradient(90deg, #00ffea, #ff00aa, #7b00ff, #00ffea);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientFlow 12s ease infinite;
+  }
+
+  .orb-subheadline {
+    font-size: clamp(1.3rem, 4vw, 2.2rem);
+    margin: 0 0 2.5rem;
+    opacity: 0.92;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .orb-cta-btn {
+    pointer-events: auto;
+    padding: 1.1rem 3rem;
+    font-size: 1.4rem;
+    font-weight: 600;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: white;
+    border-radius: 999px;
+    backdrop-filter: blur(16px);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .orb-cta-btn:hover {
+    background: rgba(255,255,255,0.18);
+    transform: translateY(-4px) scale(1.06);
+    box-shadow: 0 20px 40px rgba(0, 255, 234, 0.25);
+  }
+
+  @keyframes gradientFlow {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+</style>
+
+<script type="module">
+  import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.module.js';
+
+  const container = document.getElementById('three-container');
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x000814, 0.00028);
+
+  const camera = new THREE.PerspectiveCamera(
+    60,
+    window.innerWidth / window.innerHeight,
+    0.1,
+    2000
+  );
+  camera.position.set(0, 0, 16);
+
+  const renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    alpha: true,
+    powerPreference: "high-performance"
+  });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
+  container.appendChild(renderer.domElement);
+
+  // ─── Particle orb ────────────────────────────────────────
+  const particleCount = 1200;
+  const radius = 3.8;
+  const geometry = new THREE.SphereGeometry(0.08, 5, 5);
+  const material = new THREE.MeshBasicMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.72,
+    blending: THREE.AdditiveBlending
+  });
+
+  const orb = new THREE.Group();
+
+  for (let i = 0; i < particleCount; i++) {
+    const p = new THREE.Mesh(geometry, material);
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    const r = radius * (0.94 + Math.random() * 0.12);
+    p.position.setFromSpherical(new THREE.Spherical(r, phi, theta));
+    orb.add(p);
+  }
+  scene.add(orb);
+
+  const innerLight = new THREE.PointLight(0x00ffee, 4, 25);
+  innerLight.position.set(0, 0, 0);
+  scene.add(innerLight);
+
+  // ─── Pointer ─────────────────────────────────────────────
+  const pointer = new THREE.Vector2(0, 0);
+
+  function onPointerMove(e) {
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    pointer.x = (clientX / window.innerWidth) * 2 - 1;
+    pointer.y = -(clientY / window.innerHeight) * 2 + 1;
+  }
+
+  window.addEventListener('mousemove', onPointerMove);
+  window.addEventListener('touchmove', onPointerMove, { passive: true });
+
+  // ─── Resize ──────────────────────────────────────────────
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  // ─── Animation ───────────────────────────────────────────
+  function animate() {
+    requestAnimationFrame(animate);
+
+    const time = Date.now() * 0.0004;
+
+    orb.rotation.y += 0.0032;
+    orb.rotation.x += 0.0018;
+
+    const breathe = 1 + Math.sin(time * 1.2) * 0.07;
+    orb.scale.setScalar(breathe);
+
+    orb.position.x = pointer.x * 2.8;
+    orb.position.y = pointer.y * 2.2;
+
+    // Parallax headline
+    const headline = document.querySelector('.orb-headline');
+    if (headline) {
+      headline.style.transform = `translate(${pointer.x * 60}px, ${pointer.y * -45}px)`;
+    }
+
+    renderer.render(scene, camera);
+  }
+
+  animate();
+</script>
+
+  
+
+  <!-- Extra content so you can scroll -->
+
+    <!-- Courses Section -->
+     <section class="py-5" id="courses"></section>
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold" style="font-size: 2.8rem; color: #0c7dee;">Our Courses</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-5">
+
+                <!-- Java -->
+                <div class="col">
+                    <div class="course-card">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/30/Java_programming_language_logo.svg/1200px-Java_programming_language_logo.svg.png" alt="Java Logo" class="course-logo">
+                        <h3 class="course-title">Java</h3>
+                        <p class="course-desc">Master Java programming from basics to advanced concepts including OOPs, collections, multithreading, and more with hands-on projects.</p>
+                        <div class="course-duration"><i class="far fa-clock"></i> 3 Months</div>
+                        <a href="contact.html" class="enroll-btn">Enroll Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Python -->
+                <div class="col">
+                    <div class="course-card">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/1200px-Python-logo-notext.svg.png" alt="Python Logo" class="course-logo">
+                        <h3 class="course-title">Python</h3>
+                        <p class="course-desc">Learn Python for web development, data science, and automation with hands-on projects and real-world applications.</p>
+                        <div class="course-duration"><i class="far fa-clock"></i> 3 Months</div>
+                        <a href="contact.html" class="enroll-btn">Enroll Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- .NET -->
+                <div class="col">
+                    <div class="course-card">
+                        <img src="https://logos-world.net/wp-content/uploads/2022/01/NET-Framework-Emblem.png" alt=".NET Logo" class="course-logo">
+                        <h3 class="course-title">.NET</h3>
+                        <p class="course-desc">Build enterprise applications with Microsoft .NET framework and C# programming.</p>
+                        <div class="course-duration"><i class="far fa-clock"></i> 4 Months</div>
+                        <a href="contact.html" class="enroll-btn">Enroll Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- PHP -->
+                <div class="col">
+                    <div class="course-card">
+                        <img src="https://www.php.net/images/logos/new-php-logo.svg" alt="PHP Logo" class="course-logo">
+                        <h3 class="course-title">PHP</h3>
+                        <p class="course-desc">Develop dynamic websites and web applications using PHP and MySQL.</p>
+                        <div class="course-duration"><i class="far fa-clock"></i> 3 Months</div>
+                        <a href="contact.html" class="enroll-btn">Enroll Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Web Development -->
+                <div class="col">
+                    <div class="course-card">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/HTML5_logo_and_wordmark.svg/1200px-HTML5_logo_and_wordmark.svg.png" alt="Web Development Logo" class="course-logo">
+                        <h3 class="course-title">Web Development</h3>
+                        <p class="course-desc">Full-stack web development with HTML, CSS, JavaScript, React, and Node.js.</p>
+                        <div class="course-duration"><i class="far fa-clock"></i> 5 Months</div>
+                        <a href="contact.html" class="enroll-btn">Enroll Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Web Technologies -->
+                <div class="col">
+                    <div class="course-card">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/CSS3_logo_and_wordmark.svg/1200px-CSS3_logo_and_wordmark.svg.png" alt="Web Technologies Logo" class="course-logo">
+                        <h3 class="course-title">Web Technologies</h3>
+                        <p class="course-desc">Learn modern web technologies including React, Angular, Vue.js and more.</p>
+                        <div class="course-duration"><i class="far fa-clock"></i> 4 Months</div>
+                        <a href="contact.html" class="enroll-btn">Enroll Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- C -->
+                <div class="col">
+                    <div class="course-card">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/The_C_Programming_Language_logo.svg/1200px-The_C_Programming_Language_logo.svg.png" alt="C Logo" class="course-logo">
+                        <h3 class="course-title">C</h3>
+                        <p class="course-desc">Foundational programming with C: pointers, memory management & system-level concepts.</p>
+                        <div class="course-duration"><i class="far fa-clock"></i> 2 Months</div>
+                        <a href="contact.html" class="enroll-btn">Enroll Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- C++ -->
+                <div class="col">
+                    <div class="course-card">
+                        <img src="https://isocpp.org/assets/images/cpp_logo.png" alt="C++ Logo" class="course-logo">
+                        <h3 class="course-title">C++</h3>
+                        <p class="course-desc">Advanced OOP with C++: STL, templates, design patterns & performance optimization.</p>
+                        <div class="course-duration"><i class="far fa-clock"></i> 3 Months</div>
+                        <a href="contact.html" class="enroll-btn">Enroll Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- AWS -->
+                <div class="col">
+                    <div class="course-card">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Amazon_Web_Services_Logo.svg/1200px-Amazon_Web_Services_Logo.svg.png" alt="AWS Logo" class="course-logo">
+                        <h3 class="course-title">AWS</h3>
+                        <p class="course-desc">Cloud mastery: EC2, S3, Lambda, VPC, IAM & AWS certification preparation.</p>
+                        <div class="course-duration"><i class="far fa-clock"></i> 3 Months</div>
+                        <a href="contact.html" class="enroll-btn">Enroll Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Power BI -->
+                <div class="col">
+                    <div class="course-card">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/New_Power_BI_Logo.svg/1200px-New_Power_BI_Logo.svg.png" alt="Power BI Logo" class="course-logo">
+                        <h3 class="course-title">Power BI</h3>
+                        <p class="course-desc">Data visualization and business intelligence with Power BI.</p>
+                        <div class="course-duration"><i class="far fa-clock"></i> 2 Months</div>
+                        <a href="contact.html" class="enroll-btn">Enroll Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Manual Testing -->
+                <div class="col">
+                    <div class="course-card">
+                        <img src="https://w1.pngwing.com/pngs/729/676/png-transparent-engineering-logo-software-testing-functional-testing-computer-software-test-automation-quality-assurance-software-engineering-manual-testing.png" alt="Manual Testing Icon" class="course-logo">
+                        <h3 class="course-title">Manual Testing</h3>
+                        <p class="course-desc">Comprehensive software testing fundamentals.</p>
+                        <div class="course-duration"><i class="far fa-clock"></i> 2 Months</div>
+                        <a href="contact.html" class="enroll-btn">Enroll Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Automation Testing -->
+                <div class="col">
+                    <div class="course-card">
+                        <img src="https://nectarspot.com/images/selenium.png" alt="Selenium Logo" class="course-logo">
+                        <h3 class="course-title">Automation Testing</h3>
+                        <p class="course-desc">Learn Selenium and automation frameworks.</p>
+                        <div class="course-duration"><i class="far fa-clock"></i> 3 Months</div>
+                        <a href="contact.html" class="enroll-btn">Enroll Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Oracle -->
+                <div class="col">
+                    <div class="course-card">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Oracle_logo.svg/1200px-Oracle_logo.svg.png" alt="Oracle Logo" class="course-logo">
+                        <h3 class="course-title">Oracle</h3>
+                        <p class="course-desc">Database management with Oracle SQL and PL/SQL.</p>
+                        <div class="course-duration"><i class="far fa-clock"></i> 3 Months</div>
+                        <a href="contact.html" class="enroll-btn">Enroll Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Android -->
+                <div class="col">
+                    <div class="course-card">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Android_logo_2019_(stacked).svg/1200px-Android_logo_2019_(stacked).svg.png" alt="Android Logo" class="course-logo">
+                        <h3 class="course-title">Android</h3>
+                        <p class="course-desc">Mobile app development using Android Studio and Kotlin/Java.</p>
+                        <div class="course-duration"><i class="far fa-clock"></i> 4 Months</div>
+                        <a href="contact.html" class="enroll-btn">Enroll Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- DSA -->
+                <div class="col">
+                    <div class="course-card">
+                        <img src="https://e7.pngegg.com/pngimages/409/834/png-clipart-data-structures-and-algorithms-computer-icons-computer-software-others-miscellaneous-blue.png" alt="DSA Icon" class="course-logo">
+                        <h3 class="course-title">DSA</h3>
+                        <p class="course-desc">Master Data Structures and Algorithms for coding interviews.</p>
+                        <div class="course-duration"><i class="far fa-clock"></i> 3 Months</div>
+                        <a href="contact.html" class="enroll-btn">Enroll Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Company Info -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="company-logo-box">M</div>
+                        <h3 class="h5 fw-bold mb-0">MANAC INFOTECH PVT LTD</h3>
+                    </div>
+                    <p class="text-muted small">Leading IT training institute with industry-relevant courses and 100% placement assistance.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Locations -->
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="footer-heading">Our Locations</h4>
+                    <h5 class="location-title">Himayatnagar</h5>
+                    <p class="location-address">301, 3rd Floor, Sagarview Building,<br>Liberty Rd, Gagan Mahal, Domalguda,<br>Himayatnagar, Hyderabad, Telangana 500029</p>
+                    <h5 class="location-title">Dilsukhnagar</h5>
+                    <p class="location-address">1st Floor, Vanijya Vihar,<br>Above Airtel office, Dilsukhnagar,<br>Hyderabad, Telangana 500029</p>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="footer-heading">Contact Info</h4>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt contact-icon"></i>
+                        <div>
+                            <p class="contact-label mb-1">Head Office</p>
+                            <a href="tel:09666607505" class="contact-link">096666 07505</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt contact-icon"></i>
+                        <div>
+                            <p class="contact-label mb-1">Branch Office</p>
+                            <a href="tel:09291430931" class="contact-link">092914 30931</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope contact-icon"></i>
+                        <div>
+                            <p class="contact-label mb-1">Email</p>
+                            <a href="mailto:info@manacinfotech.com" class="contact-link">info@manacinfotech.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-globe contact-icon"></i>
+                        <div>
+                            <p class="contact-label mb-1">Website</p>
+                            <a href="https://www.manacinfotech.com" class="contact-link">www.manacinfotech.com</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="quick-links">
+                        <li><a href="index.html" class="quick-link">Home</a></li>
+                        <li><a href="courses.html" class="quick-link">Courses</a></li>
+                        <li><a href="projects.html" class="quick-link">Projects</a></li>
+                        <li><a href="services.html" class="quick-link">Services</a></li>
+                        <li><a href="placements.html" class="quick-link">Placements</a></li>
+                                                <li><a href="#" class="quick-link" data-page="placements">About Us</a></li>
+                        <li><a href="contact.html" class="quick-link">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 || MANAC INFOTECH PVT LTD || All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+       
+    </script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

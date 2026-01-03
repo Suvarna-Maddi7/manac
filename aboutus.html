@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us - MANAC INFOTECH PVT LTD</title>
+  <meta name="description" content="Learn about MANAC INFOTECH PVT LTD - Your trusted partner for IT training, internships, and placements in Hyderabad." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Font Awesome for social icons in footer -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'sky-blue': '#0ea5e9',
+            'background': '#f9fafb',
+            'foreground': '#111827',
+            'primary': '#2563eb',
+            'muted': '#6b7280',
+            'card': '#ffffff',
+            'border': '#d1d5db',
+            'secondary': '#f3f4f6',
+            'primary-foreground': '#ffffff',
+          },
+          fontFamily: {
+            heading: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .bg-hero-gradient {
+        @apply bg-gradient-to-b from-blue-900 to-indigo-900;
+      }
+      .company-logo-box {
+        width: 50px;
+        height: 50px;
+        background-color: #2563eb;
+        color: white;
+        font-size: 1.5rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        margin-right: 1rem;
+      }
+      .footer-heading {
+        @apply text-lg font-bold text-blue-400 mb-4;
+      }
+      .location-title {
+        @apply font-semibold text-white mt-4 mb-2;
+      }
+      .location-address {
+        @apply text-gray-400 text-sm leading-relaxed;
+      }
+      .contact-item {
+        @apply flex items-start gap-4 mb-4;
+      }
+      .contact-icon {
+        @apply text-blue-400 text-lg mt-1;
+      }
+      .contact-label {
+        @apply text-white font-medium text-sm;
+      }
+      .contact-link {
+        @apply text-gray-400 hover:text-blue-400 transition text-sm;
+      }
+      .quick-links {
+        @apply space-y-2;
+      }
+      .quick-link {
+        @apply text-gray-400 hover:text-blue-400 transition block text-sm;
+      }
+      .social-icons a {
+        @apply w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-white hover:bg-primary transition;
+      }
+      .footer-bottom {
+        @apply border-t border-gray-800 mt-10 pt-6 text-center text-gray-500 text-sm;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-background text-foreground flex flex-col">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 left-0 right-0 bg-white shadow-md z-50">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <h2 class="text-2xl font-bold text-primary">MANAC INFOTECH</h2>
+      
+      <nav class="hidden md:flex space-x-8">
+        <a href="index.html" class="text-foreground hover:text-primary transition">Home</a>
+                <a href="courses.html" class="text-foreground hover:text-primary transition">Courses</a>
+                        <a href="projects.html" class="text-foreground hover:text-primary transition">Projects</a>
+                                <a href="services.html" class="text-foreground hover:text-primary transition">Services</a>
+        <a href="placements.html" class="text-foreground hover:text-primary transition">Placements</a>
+        <a href="aboutus.html" class="text-foreground hover:text-primary transition">About Us</a>
+                        <a href="testimonials.html" class="nav-item" data-page="testimonials">Testimonials</a>
+        <a href="contactus.html" class="text-foreground hover:text-primary transition">Contact Us</a>
+      </nav>
+
+      <button id="mobile-menu-btn" class="md:hidden text-primary">
+        <i data-lucide="menu" class="w-8 h-8"></i>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+      <div class="container mx-auto px-4 py-6 flex flex-col space-y-4">
+        <a href="index.html" class="text-foreground hover:text-primary transition text-lg">Home</a>
+        <a href="aboutus.html" class="text-foreground hover:text-primary transition text-lg">About Us</a>
+        <a href="services.html" class="text-foreground hover:text-primary transition text-lg">Services</a>
+        <a href="courses.html" class="text-foreground hover:text-primary transition text-lg">Courses</a>
+        <a href="projects.html" class="text-foreground hover:text-primary transition text-lg">Projects</a>
+        <a href="placements.html" class="text-foreground hover:text-primary transition text-lg">Placements</a>
+        <a href="contactus.html" class="text-foreground hover:text-primary transition text-lg">Contact Us</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Flashlight Hero Header (70vh) - No torch image, only moving light -->
+  <section class="relative h-[70vh] bg-gradient-to-b from-blue-900 to-indigo-900 flex flex-col justify-center items-center text-white overflow-hidden pt-20">
+    <div class="content z-10 text-center px-4">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">ProTac HL 5-X</h1>
+      <p class="text-xl md:text-2xl opacity-90">Experience the power of 3,500 lumens sweeping through the darkness</p>
+    </div>
+
+    <!-- Dark overlay that gets "lit" by the moving light -->
+    <div class="overlay absolute inset-0 bg-[#000033] z-20"></div>
+  </section>
+
+  <!-- About Content Section -->
+  <section class="py-16 md:py-24 bg-background">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+
+        <!-- Who We Are -->
+        <div class="bg-card rounded-2xl p-8 md:p-12 shadow-lg border border-border/50 mb-12">
+          <h2 class="font-heading text-2xl md:text-3xl font-bold text-foreground mb-6">
+            Who We Are
+          </h2>
+          <p class="text-muted leading-relaxed mb-6">
+            MANAC INFOTECH PVT LTD is a premier IT training institute based in Hyderabad, dedicated to bridging the gap between academic learning and industry requirements. With years of experience in the IT education sector, we have successfully trained and placed thousands of students in top companies across India and abroad.
+          </p>
+          <p class="text-muted leading-relaxed">
+            Our comprehensive training programs cover the latest technologies and are designed by industry experts to ensure our students are job-ready from day one. We believe in practical, hands-on learning that prepares students for real-world challenges.
+          </p>
+        </div>
+
+        <!-- Vision & Mission -->
+        <div class="grid md:grid-cols-2 gap-8 mb-12">
+          <div class="bg-card rounded-2xl p-8 shadow-lg border border-border/50">
+            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center mb-6">
+              <i data-lucide="eye" class="w-7 h-7 text-white"></i>
+            </div>
+            <h3 class="font-heading text-xl font-bold text-foreground mb-4">Our Vision</h3>
+            <p class="text-muted leading-relaxed">
+              To be the leading IT training institute that empowers individuals with cutting-edge skills and knowledge, enabling them to excel in the ever-evolving technology landscape.
+            </p>
+          </div>
+          <div class="bg-card rounded-2xl p-8 shadow-lg border border-border/50">
+            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center mb-6">
+              <i data-lucide="target" class="w-7 h-7 text-white"></i>
+            </div>
+            <h3 class="font-heading text-xl font-bold text-foreground mb-4">Our Mission</h3>
+            <p class="text-muted leading-relaxed">
+              To provide quality IT education through practical training, industry exposure, and dedicated placement support, ensuring every student achieves their career aspirations.
+            </p>
+          </div>
+        </div>
+
+        <!-- Training Methodology -->
+        <div class="bg-card rounded-2xl p-8 md:p-12 shadow-lg border border-border/50 mb-12">
+          <h2 class="font-heading text-2xl md:text-3xl font-bold text-foreground mb-6">
+            Our Training Methodology
+          </h2>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-primary flex-shrink-0 mt-0.5"></i>
+              <span class="text-foreground">Concept-based learning with practical implementation</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-primary flex-shrink-0 mt-0.5"></i>
+              <span class="text-foreground">Live project training from day one</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-primary flex-shrink-0 mt-0.5"></i>
+              <span class="text-foreground">Regular assessments and mock interviews</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-primary flex-shrink-0 mt-0.5"></i>
+              <span class="text-foreground">Industry expert-led sessions</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-primary flex-shrink-0 mt-0.5"></i>
+              <span class="text-foreground">Small batch sizes for personal attention</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-primary flex-shrink-0 mt-0.5"></i>
+              <span class="text-foreground">Updated curriculum aligned with industry trends</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-primary flex-shrink-0 mt-0.5"></i>
+              <span class="text-foreground">Soft skills and communication training</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-primary flex-shrink-0 mt-0.5"></i>
+              <span class="text-foreground">Resume building and interview preparation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Why Choose Us -->
+        <h2 class="font-heading text-2xl md:text-3xl font-bold text-foreground mb-8 text-center">
+          Why Choose Us
+        </h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-card rounded-xl p-6 shadow-lg border border-border/50 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-lg bg-secondary flex items-center justify-center flex-shrink-0">
+              <i data-lucide="users" class="w-6 h-6 text-primary"></i>
+            </div>
+            <div>
+              <h4 class="font-heading font-semibold text-foreground mb-1">Industry Experts</h4>
+              <p class="text-sm text-muted">Learn from professionals with 10+ years of industry experience</p>
+            </div>
+          </div>
+          <div class="bg-card rounded-xl p-6 shadow-lg border border-border/50 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-lg bg-secondary flex items-center justify-center flex-shrink-0">
+              <i data-lucide="book-open" class="w-6 h-6 text-primary"></i>
+            </div>
+            <div>
+              <h4 class="font-heading font-semibold text-foreground mb-1">Real-Time Projects</h4>
+              <p class="text-sm text-muted">Work on live projects to gain practical experience</p>
+            </div>
+          </div>
+          <div class="bg-card rounded-xl p-6 shadow-lg border border-border/50 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-lg bg-secondary flex items-center justify-center flex-shrink-0">
+              <i data-lucide="briefcase" class="w-6 h-6 text-primary"></i>
+            </div>
+            <div>
+              <h4 class="font-heading font-semibold text-foreground mb-1">100% Placement Assistance</h4>
+              <p class="text-sm text-muted">Dedicated placement support until you get placed</p>
+            </div>
+          </div>
+          <div class="bg-card rounded-xl p-6 shadow-lg border border-border/50 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-lg bg-secondary flex items-center justify-center flex-shrink-0">
+              <i data-lucide="award" class="w-6 h-6 text-primary"></i>
+            </div>
+            <div>
+              <h4 class="font-heading font-semibold text-foreground mb-1">Certifications</h4>
+              <p class="text-sm text-muted">Industry-recognized certifications upon course completion</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer - Centered on mobile -->
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 text-center md:text-left">
+        <!-- Company Info -->
+        <div class="flex flex-col items-center md:items-start">
+          <div class="flex items-center mb-4 justify-center md:justify-start">
+                    
+  <img 
+  src="manaclogo.png" 
+  alt="Manac Infotech Logo" 
+  class="site-logo object-contain mr-3" 
+  style="height:60px; width:auto;">
+            
+          </div>
+          <p class="text-gray-400 text-sm max-w-xs text-center md:text-left">
+            Leading IT training institute with industry-relevant courses and 100% placement assistance.
+          </p>
+          <div class="flex gap-3 mt-6 justify-center md:justify-start">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <!-- Locations -->
+        <div class="flex flex-col items-center md:items-start">
+          <h4 class="footer-heading text-center md:text-left w-full">Our Locations</h4>
+          <div>
+            <h5 class="location-title text-center md:text-left">Himayatnagar</h5>
+            <p class="location-address text-center md:text-left">301, 3rd Floor, Sagarview Building,<br>Liberty Rd, Gagan Mahal, Domalguda,<br>Himayatnagar, Hyderabad, Telangana 500029</p>
+            <h5 class="location-title text-center md:text-left mt-6">Dilsukhnagar</h5>
+            <p class="location-address text-center md:text-left">1st Floor, Vanijya Vihar,<br>Above Airtel office, Dilsukhnagar,<br>Hyderabad, Telangana 500029</p>
+          </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="flex flex-col items-center md:items-start">
+          <h4 class="footer-heading text-center md:text-left w-full">Contact Info</h4>
+          <div>
+            <div class="contact-item justify-center md:justify-start">
+              <i class="fas fa-phone-alt contact-icon"></i>
+              <div class="text-center md:text-left">
+                <p class="contact-label mb-1">Head Office</p>
+                <a href="tel:09666607505" class="contact-link">096666 07505</a>
+              </div>
+            </div>
+            <div class="contact-item justify-center md:justify-start">
+              <i class="fas fa-phone-alt contact-icon"></i>
+              <div class="text-center md:text-left">
+                <p class="contact-label mb-1">Branch Office</p>
+                <a href="tel:09291430931" class="contact-link">092914 30931</a>
+              </div>
+            </div>
+            <div class="contact-item justify-center md:justify-start">
+              <i class="fas fa-envelope contact-icon"></i>
+              <div class="text-center md:text-left">
+                <p class="contact-label mb-1">Email</p>
+                <a href="mailto:info@manacinfotech.com" class="contact-link">info@manacinfotech.com</a>
+              </div>
+            </div>
+            <div class="contact-item justify-center md:justify-start">
+              <i class="fas fa-globe contact-icon"></i>
+              <div class="text-center md:text-left">
+                <p class="contact-label mb-1">Website</p>
+                <a href="https://www.manacinfotech.com" class="contact-link">www.manacinfotech.com</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="flex flex-col items-center md:items-start">
+          <h4 class="footer-heading text-center md:text-left w-full">Quick Links</h4>
+          <ul class="quick-links text-center md:text-left">
+            <li><a href="index.html" class="quick-link">Home</a></li>
+            <li><a href="courses.html" class="quick-link">Courses</a></li>
+            <li><a href="projects.html" class="quick-link">Projects</a></li>
+            <li><a href="services.html" class="quick-link">Services</a></li>
+            <li><a href="placements.html" class="quick-link">Placements</a></li>
+            <li><a href="aboutus.html" class="quick-link">About Us</a></li>
+            <li><a href="contactus.html" class="quick-link">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 || MANAC INFOTECH PVT LTD || All Rights Reserved</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        const icon = menuBtn.querySelector('i');
+        if (mobileMenu.classList.contains('hidden')) {
+          icon.setAttribute('data-lucide', 'menu');
+        } else {
+          icon.setAttribute('data-lucide', 'x');
+        }
+        lucide.createIcons();
+      });
+    }
+
+    // Flashlight animation - Only the light moves over the text, no torch image
+    const overlay = document.querySelector('.overlay');
+
+    if (overlay) {
+      let direction = 1;
+      let progress = 0;
+
+      function animate() {
+        progress += direction * 0.0022;
+
+        if (progress >= 1) direction = -1;
+        if (progress <= 0) direction = 1;
+
+        const beamX = 15 + progress * 70; // Sweeps from 15% to 85%
+        const beamY = '50%';              // Vertically centered on hero text
+
+        const mask = `
+          radial-gradient(circle 130px at ${beamX}% ${beamY}, transparent 10%, rgba(0,0,0,0.3) 50%, #000033 100%),
+          radial-gradient(circle 500px at ${beamX}% ${beamY}, transparent 30%, #000033 100%)
+        `;
+        overlay.style.maskImage = mask;
+        overlay.style.webkitMaskImage = mask;
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    }
+  </script>
+</body>
+</html>

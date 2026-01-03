@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projects - MANAC INFOTECH PVT LTD</title>
+  <meta name="description" content="Explore our wide range of IT projects including Java, Python, Machine Learning, Cloud Computing, and more at MANAC INFOTECH." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons (via CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --background: #ffffff;
+      --foreground: #0f172a;
+      --muted: #64748b;
+      --muted-foreground: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --border: #e2e8f0;
+      --sky-blue: #0ea5e9;
+      --card: #ffffff;
+      --card-hover: #f8fafc;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(to right, #2563eb, #0ea5e9);
+      color: white;
+      padding: 6rem 1rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.5rem;
+      margin: 0 0 1rem;
+    }
+
+    .hero h1 span {
+      color: #ffffff;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      opacity: 0.9;
+      max-width: 42rem;
+      margin: 0 auto;
+    }
+
+    /* Projects Grid */
+    .projects-section {
+      padding: 6rem 1rem;
+      background: var(--secondary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 1rem;
+      padding: 1.75rem;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-0.5rem);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .icon-wrapper {
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .icon-wrapper {
+      transform: scale(1.1);
+    }
+
+    .icon {
+      width: 1.75rem;
+      height: 1.75rem;
+      color: white;
+    }
+
+    .card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      margin: 0 0 0.75rem;
+      color: var(--foreground);
+      transition: color 0.3s;
+    }
+
+    .card:hover h3 {
+      color: var(--primary);
+    }
+
+    .card p {
+      color: var(--muted-foreground);
+      font-size: 0.95rem;
+      margin: 0 0 1.25rem;
+      flex-grow: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .project-count {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .btn-explore {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      padding: 0;
+      font-size: 0.95rem;
+    }
+
+    .btn-explore:hover {
+      color: #1d4ed8;
+    }
+
+    .btn-explore svg {
+      transition: transform 0.2s;
+    }
+
+    .btn-explore:hover svg {
+      transform: translateX(0.25rem);
+    }
+
+    /* CTA */
+    .cta {
+      margin-top: 4rem;
+      background: white;
+      border-radius: 1rem;
+      padding: 3rem 2rem;
+      text-align: center;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .cta h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.75rem;
+      margin: 0 0 1rem;
+    }
+
+    .cta p {
+      color: var(--muted-foreground);
+      margin: 0 0 1.5rem;
+      max-width: 36rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-gradient {
+      background: linear-gradient(to right, #2563eb, #0ea5e9);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.75rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.2s;
+    }
+
+    .btn-gradient:hover {
+      opacity: 0.95;
+      transform: translateY(-2px);
+    }
+  /* Footer Styles (using Tailwind-like classes converted to proper Bootstrap + custom) */
+        .footer {
+            background-color: #111827;
+            color: white;
+            padding-top: 3rem;
+            padding-bottom: 2rem;
+        }
+        .footer-heading {
+            font-size: 1.125rem;
+            font-weight: bold;
+            color: #93c5fd;
+            margin-bottom: 1rem;
+        }
+        .location-title {
+            font-weight: bold;
+            color: white;
+            margin-bottom: 0.5rem;
+            margin-top: 1.5rem;
+        }
+        .location-address {
+            color: #d1d5db;
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        .contact-icon {
+            color: #60a5fa;
+            font-size: 1.1rem;
+            margin-right: 0.75rem;
+            margin-top: 0.25rem;
+        }
+        .contact-label {
+            font-weight: bold;
+            color: white;
+            font-size: 0.875rem;
+        }
+        .contact-link {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 0.875rem;
+        }
+        .contact-link:hover {
+            color: #60a5fa;
+        }
+        .quick-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .quick-link {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .quick-link:hover {
+            color: #60a5fa;
+        }
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background-color: #1f2937;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 0.75rem;
+            transition: all 0.3s ease;
+        }
+        .social-icons a:hover {
+            background-color: #2563eb;
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 1.5rem;
+            margin-top: 2rem;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+        .company-logo-box {
+            width: 50px;
+            height: 50px;
+            background-color: #2563eb;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            margin-right: 12px;
+        }
+       
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 2.25rem;
+      }
+      .hero p {
+        font-size: 1.125rem;
+      }
+    }
+    /* Footer Responsiveness */
+@media (max-width: 768px) {
+    .footer {
+        text-align: center;
+    }
+    
+    .footer .grid {
+        gap: 2rem;
+    }
+    
+    .contact-item {
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .contact-icon {
+        margin-right: 0.5rem;
+    }
+    
+    .social-icons {
+        justify-content: center;
+    }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header>
+    <nav class="container">
+              
+  <img 
+  src="manaclogo.png" 
+  alt="Manac Infotech Logo" 
+  class="site-logo object-contain mr-3" 
+  style="height:60px; width:auto;">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="placements.html">Placements</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <h1>Our <span class="text-sky-blue">Projects</span></h1>
+        <p>Real-world project experience to boost your portfolio and skills</p>
+      </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="projects-section">
+      <div class="container">
+        <div class="grid">
+
+          <!-- Java Projects -->
+          <div class="card">
+            <div class="icon-wrapper" style="background: linear-gradient(to bottom right, #f97316, #ef4444);">
+              <i data-lucide="code" class="icon"></i>
+            </div>
+            <h3>Java Projects</h3>
+            <p>Enterprise-level applications, web services, and Android apps built with Java.</p>
+            <div class="card-footer">
+              <span class="project-count">50+ Projects</span>
+              <button class="btn-explore">
+                Explore
+                <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Python Projects -->
+          <div class="card">
+            <div class="icon-wrapper" style="background: linear-gradient(to bottom right, #3b82f6, #06b6d4);">
+              <i data-lucide="cpu" class="icon"></i>
+            </div>
+            <h3>Python Projects</h3>
+            <p>Data analysis, web applications, automation scripts, and AI-powered solutions.</p>
+            <div class="card-footer">
+              <span class="project-count">45+ Projects</span>
+              <button class="btn-explore">
+                Explore
+                <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Machine Learning Projects -->
+          <div class="card">
+            <div class="icon-wrapper" style="background: linear-gradient(to bottom right, #a855f7, #6366f1);">
+              <i data-lucide="brain" class="icon"></i>
+            </div>
+            <h3>Machine Learning Projects</h3>
+            <p>Predictive models, classification systems, and intelligent automation.</p>
+            <div class="card-footer">
+              <span class="project-count">30+ Projects</span>
+              <button class="btn-explore">
+                Explore
+                <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Cloud Computing Projects -->
+          <div class="card">
+            <div class="icon-wrapper" style="background: linear-gradient(to bottom right, #0ea5e9, #2563eb);">
+              <i data-lucide="cloud" class="icon"></i>
+            </div>
+            <h3>Cloud Computing Projects</h3>
+            <p>AWS, Azure, and GCP based cloud solutions and serverless applications.</p>
+            <div class="card-footer">
+              <span class="project-count">25+ Projects</span>
+              <button class="btn-explore">
+                Explore
+                <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- IEEE Projects -->
+          <div class="card">
+            <div class="icon-wrapper" style="background: linear-gradient(to bottom right, #10b981, #059669);">
+              <i data-lucide="file-text" class="icon"></i>
+            </div>
+            <h3>IEEE Projects</h3>
+            <p>Research-oriented projects based on IEEE papers and standards.</p>
+            <div class="card-footer">
+              <span class="project-count">40+ Projects</span>
+              <button class="btn-explore">
+                Explore
+                <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Social Networking Projects -->
+          <div class="card">
+            <div class="icon-wrapper" style="background: linear-gradient(to bottom right, #ec4899, #f43f5e);">
+              <i data-lucide="users" class="icon"></i>
+            </div>
+            <h3>Social Networking Projects</h3>
+            <p>Social media platforms, community apps, and collaborative tools.</p>
+            <div class="card-footer">
+              <span class="project-count">20+ Projects</span>
+              <button class="btn-explore">
+                Explore
+                <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Deep Learning Projects -->
+          <div class="card">
+            <div class="icon-wrapper" style="background: linear-gradient(to bottom right, #8b5cf6, #7c3aed);">
+              <i data-lucide="layers" class="icon"></i>
+            </div>
+            <h3>Deep Learning Projects</h3>
+            <p>Neural networks, image recognition, NLP, and advanced AI systems.</p>
+            <div class="card-footer">
+              <span class="project-count">25+ Projects</span>
+              <button class="btn-explore">
+                Explore
+                <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Data Mining Projects -->
+          <div class="card">
+            <div class="icon-wrapper" style="background: linear-gradient(to bottom right, #f59e0b, #d97706);">
+              <i data-lucide="database" class="icon"></i>
+            </div>
+            <h3>Data Mining Projects</h3>
+            <p>Big data analysis, pattern recognition, and business intelligence solutions.</p>
+            <div class="card-footer">
+              <span class="project-count">35+ Projects</span>
+              <button class="btn-explore">
+                Explore
+                <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- CTA -->
+        <div class="cta">
+          <h2>Need a Custom Project?</h2>
+          <p>We can help you build custom projects for your academic requirements or portfolio</p>
+          <button class="btn-gradient">
+            Contact Us
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<!-- Footer -->
+    <footer class="footer">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="footer-logo">
+                            <span class="text-white font-bold text-xl">M</span>
+                        </div>
+                        <h3 class="footer-company-name">MANAC INFOTECH PVT LTD</h3>
+                    </div>
+                    <p class="footer-description">Leading IT training institute with industry-relevant courses and 100% placement assistance.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Addresses -->
+                <div>
+                    <h4 class="footer-heading">Our Locations</h4>
+                    <div class="mb-6">
+                        <h5 class="location-title">Himayatnagar</h5>
+                        <p class="location-address">301, 3rd Floor, Sagarview Building,<br>Liberty Rd, Gagan Mahal, Domalguda,<br>Himayatnagar, Hyderabad, Telangana 500029</p>
+                    </div>
+                    <div>
+                        <h5 class="location-title">Dilsukhnagar</h5>
+                        <p class="location-address">1st Floor, Vanijya Vihar,<br>Above Airtel office, Dilsukhnagar,<br>Hyderabad, Telangana 500029</p>
+                    </div>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h4 class="footer-heading">Contact Info</h4>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt contact-icon"></i>
+                            <div>
+                                <p class="contact-label">Head Office</p>
+                                <a href="tel:09666607505" class="contact-link">096666 07505</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt contact-icon"></i>
+                            <div>
+                                <p class="contact-label">Branch Office</p>
+                                <a href="tel:09291430931" class="contact-link">092914 30931</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope contact-icon"></i>
+                            <div>
+                                <p class="contact-label">Email</p>
+                                <a href="mailto:info@manacinfotech.com" class="contact-link">info@manacinfotech.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-globe contact-icon"></i>
+                            <div>
+                                <p class="contact-label">Website</p>
+                                <a href="https://www.manacinfotech.com" class="contact-link">www.manacinfotech.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="quick-links">
+                        <li><a href="index.html" class="quick-link" data-page="home">Home</a></li>
+                        <li><a href="courses.html" class="quick-link" data-page="courses">Courses</a></li>
+                        <li><a href="projects.html" class="quick-link" data-page="projects">Projects</a></li>
+                        <li><a href="services.html" class="quick-link" data-page="services">Services</a></li>
+                        <li><a href="projects.html" class="quick-link" data-page="placements">Placements</a></li>
+                                                <li><a href="aboutus.html" class="quick-link" data-page="placements">About Us</a></li>
+                        <li><a href="contactus.html" class="quick-link" data-page="contact">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2023 || MANAC INFOTECH PVT LTD || All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>  
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Optional: add smooth scroll for anchor links if needed
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>

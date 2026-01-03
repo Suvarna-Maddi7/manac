@@ -1,0 +1,156 @@
+/* ===== RESPONSIVE STYLES ===== */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* LOGO */
+.navbar .logo {
+    height: 60px;              /* fits inside navbar */
+    width: auto;               /* keeps the natural aspect ratio */
+    object-fit: contain;
+    display: block;
+}
+
+/* Card Grid Responsiveness */
+.card-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+    .card-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1025px) {
+    .card-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Header Rectangle Responsiveness */
+@media (max-width: 640px) {
+    .header-rectangle {
+        height: 140px;
+        padding: 0 1rem;
+    }
+    
+    .header-rectangle h1 {
+        font-size: 1.75rem;
+        text-align: center;
+    }
+    
+    .header-rectangle p {
+        font-size: 1rem;
+        text-align: center;
+    }
+}
+
+/* Service Cards Responsiveness */
+@media (max-width: 640px) {
+    .service-card {
+        padding: 1rem;
+    }
+    
+    .service-icon {
+        width: 48px;
+        height: 48px;
+    }
+    
+    .service-title {
+        font-size: 1rem;
+    }
+}
+
+/* Testimonial Responsiveness */
+@media (max-width: 768px) {
+    .testimonial-preview {
+        padding: 1.5rem;
+    }
+    
+    .testimonial-image {
+        width: 96px;
+        height: 96px;
+    }
+    
+    .testimonial-quote {
+        font-size: 1rem;
+    }
+}
+
+/* Footer Responsiveness */
+@media (max-width: 768px) {
+    .footer {
+        text-align: center;
+    }
+    
+    .footer .grid {
+        gap: 2rem;
+    }
+    
+    .contact-item {
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .contact-icon {
+        margin-right: 0.5rem;
+    }
+    
+    .social-icons {
+        justify-content: center;
+    }
+}
+
+/* Table Responsiveness */
+@media (max-width: 768px) {
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+/* Navigation Responsiveness */
+@media (max-width: 767px) {
+    .company-name {
+        font-size: 1rem;
+    }
+    
+    .logo-icon {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+/* Container Padding */
+@media (max-width: 640px) {
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+/* Button Responsiveness */
+@media (max-width: 640px) {
+    .placement-btn {
+        padding: 0.5rem 1.5rem;
+        font-size: 0.875rem;
+    }
+}
+
+/* Form Responsiveness */
+@media (max-width: 768px) {
+    .contact-form {
+        padding: 1rem;
+    }
+    
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+        padding: 0.5rem 0.75rem;
+    }
+}

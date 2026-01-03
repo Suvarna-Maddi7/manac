@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Placements - MANAC INFOTECH PVT LTD</title>
+  <meta name="description" content="View our placement records and success stories. 95% placement rate with top IT companies at MANAC INFOTECH." />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  
+  <!-- Font Awesome for social icons in footer -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'sky-blue': '#0ea5e9',
+            'background': '#f9fafb',
+            'foreground': '#111827',
+            'primary': '#2563eb',
+            'muted': '#6b7280',
+            'card': '#ffffff',
+            'border': '#d1d5db',
+          },
+          fontFamily: {
+            heading: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .bg-hero-gradient {
+        @apply bg-gradient-to-b from-blue-900 to-indigo-900;
+      }
+      .company-logo-box {
+        width: 50px;
+        height: 50px;
+        background-color: #2563eb;
+        color: white;
+        font-size: 1.5rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        margin-right: 1rem;
+      }
+      .footer-heading {
+        @apply text-lg font-bold text-blue-400 mb-4;
+      }
+      .location-title {
+        @apply font-semibold text-white mt-4 mb-2;
+      }
+      .location-address {
+        @apply text-gray-400 text-sm leading-relaxed;
+      }
+      .contact-item {
+        @apply flex items-start gap-4 mb-4;
+      }
+      .contact-icon {
+        @apply text-blue-400 text-lg mt-1;
+      }
+      .contact-label {
+        @apply text-white font-medium text-sm;
+      }
+      .contact-link {
+        @apply text-gray-400 hover:text-blue-400 transition text-sm;
+      }
+      .quick-links {
+        @apply space-y-2;
+      }
+      .quick-link {
+        @apply text-gray-400 hover:text-blue-400 transition block text-sm;
+      }
+      .social-icons a {
+        @apply w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-white hover:bg-primary transition;
+      }
+      .footer-bottom {
+        @apply border-t border-gray-800 mt-10 pt-6 text-center text-gray-500 text-sm;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-background text-foreground flex flex-col">
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 bg-white shadow-md z-50">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+              
+  <img 
+  src="manaclogo.png" 
+  alt="Manac Infotech Logo" 
+  class="site-logo object-contain mr-3" 
+  style="height:60px; width:auto;">
+      
+      <nav class="hidden md:flex space-x-8">
+        <a href="index.html" class="text-foreground hover:text-primary transition">Home</a>
+                <a href="courses.html" class="text-foreground hover:text-primary transition">Courses</a>
+                        <a href="projects.html" class="text-foreground hover:text-primary transition">Projects</a>
+                                <a href="services.html" class="text-foreground hover:text-primary transition">Services</a>
+        <a href="placements.html" class="text-foreground hover:text-primary transition">Placements</a>
+        <a href="aboutus.html" class="text-foreground hover:text-primary transition">About Us</a>
+                        <a href="testimonials.html" class="nav-item" data-page="testimonials">Testimonials</a>
+        <a href="contactus.html" class="text-foreground hover:text-primary transition">Contact Us</a>
+      </nav>
+
+      <button id="mobile-menu-btn" class="md:hidden text-primary">
+        <i data-lucide="menu" class="w-8 h-8"></i>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+      <div class="container mx-auto px-4 py-6 flex flex-col space-y-4">
+        <a href="#" class="text-foreground hover:text-primary transition text-lg">Home</a>
+        <a href="#" class="text-foreground hover:text-primary transition text-lg">About Us</a>
+        <a href="#" class="text-foreground hover:text-primary transition text-lg">Services</a>
+        <a href="#" class="text-foreground hover:text-primary transition text-lg">Courses</a>
+        <a href="#" class="text-foreground hover:text-primary transition text-lg">Projects</a>
+        <a href="#" class="text-foreground hover:text-primary transition text-lg">Placements</a>
+        <a href="#" class="text-foreground hover:text-primary transition text-lg">Contact Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-20 flex-grow">
+    <!-- Hero Section -->
+    <section class="bg-hero-gradient py-16 md:py-24 text-white">
+      <div class="container mx-auto px-4 text-center">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 font-heading">
+          Our <span class="text-sky-blue">Placements</span>
+        </h1>
+        <p class="text-lg opacity-80 max-w-2xl mx-auto mb-12">
+          Join our success stories - 95% placement rate with top companies
+        </p>
+        <!-- Stats -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+            <div class="font-heading text-3xl md:text-4xl font-bold mb-2">5000+</div>
+            <p class="opacity-70 text-sm">Students Placed</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+            <div class="font-heading text-3xl md:text-4xl font-bold mb-2">200+</div>
+            <p class="opacity-70 text-sm">Hiring Partners</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+            <div class="font-heading text-3xl md:text-4xl font-bold mb-2">₹6 LPA</div>
+            <p class="opacity-70 text-sm">Average Package</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+            <div class="font-heading text-3xl md:text-4xl font-bold mb-2">₹18 LPA</div>
+            <p class="opacity-70 text-sm">Highest Package</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Placements Table - Exact match to your screenshot -->
+    <section class="py-16 md:py-24 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-bold mb-4">Recently Placed Students</h2>
+          <p class="text-muted-foreground">Our students are working at top IT companies worldwide</p>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead class="bg-blue-50">
+                <tr>
+                  <th class="px-8 py-4 text-left text-sm font-medium text-gray-700">Student Name</th>
+                  <th class="px-8 py-4 text-left text-sm font-medium text-gray-700">Course</th>
+                  <th class="px-8 py-4 text-left text-sm font-medium text-gray-700">Company</th>
+                  <th class="px-8 py-4 text-left text-sm font-medium text-gray-700">Package</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                <tr class="hover:bg-gray-50 transition">
+                  <td class="px-8 py-5 font-medium text-gray-900">Priya Sharma</td>
+                  <td class="px-8 py-5 text-gray-600">Java Full Stack</td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2"><i data-lucide="building-2" class="w-5 h-5 text-blue-600"></i><span class="text-gray-900">TCS</span></div></td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2 text-green-600"><i data-lucide="trending-up" class="w-5 h-5"></i><span class="font-medium">₹4.5 LPA</span></div></td>
+                </tr>
+                <tr class="hover:bg-gray-50 transition">
+                  <td class="px-8 py-5 font-medium text-gray-900">Rahul Verma</td>
+                  <td class="px-8 py-5 text-gray-600">Python</td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2"><i data-lucide="building-2" class="w-5 h-5 text-blue-600"></i><span class="text-gray-900">Infosys</span></div></td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2 text-green-600"><i data-lucide="trending-up" class="w-5 h-5"></i><span class="font-medium">₹5.0 LPA</span></div></td>
+                </tr>
+                <tr class="hover:bg-gray-50 transition">
+                  <td class="px-8 py-5 font-medium text-gray-900">Anjali Patel</td>
+                  <td class="px-8 py-5 text-gray-600">AWS</td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2"><i data-lucide="building-2" class="w-5 h-5 text-blue-600"></i><span class="text-gray-900">Wipro</span></div></td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2 text-green-600"><i data-lucide="trending-up" class="w-5 h-5"></i><span class="font-medium">₹6.5 LPA</span></div></td>
+                </tr>
+                <tr class="hover:bg-gray-50 transition">
+                  <td class="px-8 py-5 font-medium text-gray-900">Vikram Singh</td>
+                  <td class="px-8 py-5 text-gray-600">Manual Testing</td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2"><i data-lucide="building-2" class="w-5 h-5 text-blue-600"></i><span class="text-gray-900">Cognizant</span></div></td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2 text-green-600"><i data-lucide="trending-up" class="w-5 h-5"></i><span class="font-medium">₹4.0 LPA</span></div></td>
+                </tr>
+                <tr class="hover:bg-gray-50 transition">
+                  <td class="px-8 py-5 font-medium text-gray-900">Sneha Reddy</td>
+                  <td class="px-8 py-5 text-gray-600">Web Development</td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2"><i data-lucide="building-2" class="w-5 h-5 text-blue-600"></i><span class="text-gray-900">Accenture</span></div></td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2 text-green-600"><i data-lucide="trending-up" class="w-5 h-5"></i><span class="font-medium">₹5.5 LPA</span></div></td>
+                </tr>
+                <tr class="hover:bg-gray-50 transition">
+                  <td class="px-8 py-5 font-medium text-gray-900">Arun Kumar</td>
+                  <td class="px-8 py-5 text-gray-600">.NET</td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2"><i data-lucide="building-2" class="w-5 h-5 text-blue-600"></i><span class="text-gray-900">HCL</span></div></td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2 text-green-600"><i data-lucide="trending-up" class="w-5 h-5"></i><span class="font-medium">₹4.8 LPA</span></div></td>
+                </tr>
+                <tr class="hover:bg-gray-50 transition">
+                  <td class="px-8 py-5 font-medium text-gray-900">Deepika Menon</td>
+                  <td class="px-8 py-5 text-gray-600">Automation Testing</td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2"><i data-lucide="building-2" class="w-5 h-5 text-blue-600"></i><span class="text-gray-900">Tech Mahindra</span></div></td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2 text-green-600"><i data-lucide="trending-up" class="w-5 h-5"></i><span class="font-medium">₹5.2 LPA</span></div></td>
+                </tr>
+                <tr class="hover:bg-gray-50 transition">
+                  <td class="px-8 py-5 font-medium text-gray-900">Karthik Rao</td>
+                  <td class="px-8 py-5 text-gray-600">Android</td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2"><i data-lucide="building-2" class="w-5 h-5 text-blue-600"></i><span class="text-gray-900">Mindtree</span></div></td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2 text-green-600"><i data-lucide="trending-up" class="w-5 h-5"></i><span class="font-medium">₹6.0 LPA</span></div></td>
+                </tr>
+                <tr class="hover:bg-gray-50 transition">
+                  <td class="px-8 py-5 font-medium text-gray-900">Meera Nair</td>
+                  <td class="px-8 py-5 text-gray-600">Java</td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2"><i data-lucide="building-2" class="w-5 h-5 text-blue-600"></i><span class="text-gray-900">Capgemini</span></div></td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2 text-green-600"><i data-lucide="trending-up" class="w-5 h-5"></i><span class="font-medium">₹4.5 LPA</span></div></td>
+                </tr>
+                <tr class="hover:bg-gray-50 transition">
+                  <td class="px-8 py-5 font-medium text-gray-900">Suresh Babu</td>
+                  <td class="px-8 py-5 text-gray-600">Python</td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2"><i data-lucide="building-2" class="w-5 h-5 text-blue-600"></i><span class="text-gray-900">IBM</span></div></td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2 text-green-600"><i data-lucide="trending-up" class="w-5 h-5"></i><span class="font-medium">₹7.0 LPA</span></div></td>
+                </tr>
+                <tr class="hover:bg-gray-50 transition">
+                  <td class="px-8 py-5 font-medium text-gray-900">Kavitha Reddy</td>
+                  <td class="px-8 py-5 text-gray-600">Power BI</td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2"><i data-lucide="building-2" class="w-5 h-5 text-blue-600"></i><span class="text-gray-900">Deloitte</span></div></td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2 text-green-600"><i data-lucide="trending-up" class="w-5 h-5"></i><span class="font-medium">₹6.0 LPA</span></div></td>
+                </tr>
+                <tr class="hover:bg-gray-50 transition">
+                  <td class="px-8 py-5 font-medium text-gray-900">Ravi Teja</td>
+                  <td class="px-8 py-5 text-gray-600">AWS</td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2"><i data-lucide="building-2" class="w-5 h-5 text-blue-600"></i><span class="text-gray-900">Amazon</span></div></td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2 text-green-600"><i data-lucide="trending-up" class="w-5 h-5"></i><span class="font-medium">₹12.0 LPA</span></div></td>
+                </tr>
+                <tr class="hover:bg-gray-50 transition">
+                  <td class="px-8 py-5 font-medium text-gray-900">Lakshmi Priya</td>
+                  <td class="px-8 py-5 text-gray-600">Web Development</td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2"><i data-lucide="building-2" class="w-5 h-5 text-blue-600"></i><span class="text-gray-900">Google</span></div></td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2 text-green-600"><i data-lucide="trending-up" class="w-5 h-5"></i><span class="font-medium">₹15.0 LPA</span></div></td>
+                </tr>
+                <tr class="hover:bg-gray-50 transition">
+                  <td class="px-8 py-5 font-medium text-gray-900">Manoj Kumar</td>
+                  <td class="px-8 py-5 text-gray-600">DSA</td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2"><i data-lucide="building-2" class="w-5 h-5 text-blue-600"></i><span class="text-gray-900">Microsoft</span></div></td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2 text-green-600"><i data-lucide="trending-up" class="w-5 h-5"></i><span class="font-medium">₹18.0 LPA</span></div></td>
+                </tr>
+                <tr class="hover:bg-gray-50 transition">
+                  <td class="px-8 py-5 font-medium text-gray-900">Divya Sharma</td>
+                  <td class="px-8 py-5 text-gray-600">Automation Testing</td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2"><i data-lucide="building-2" class="w-5 h-5 text-blue-600"></i><span class="text-gray-900">Oracle</span></div></td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2 text-green-600"><i data-lucide="trending-up" class="w-5 h-5"></i><span class="font-medium">₹8.0 LPA</span></div></td>
+                </tr>
+                <tr class="hover:bg-gray-50 transition">
+                  <td class="px-8 py-5 font-medium text-gray-900">Sanjay Reddy</td>
+                  <td class="px-8 py-5 text-gray-600">.NET</td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2"><i data-lucide="building-2" class="w-5 h-5 text-blue-600"></i><span class="text-gray-900">Salesforce</span></div></td>
+                  <td class="px-8 py-5"><div class="flex items-center gap-2 text-green-600"><i data-lucide="trending-up" class="w-5 h-5"></i><span class="font-medium">₹10.0 LPA</span></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center mb-4">
+            <div class="company-logo-box">M</div>
+            <h3 class="text-xl font-bold">MANAC INFOTECH PVT LTD</h3>
+          </div>
+          <p class="text-gray-400 text-sm">Leading IT training institute with industry-relevant courses and 100% placement assistance.</p>
+          <div class="flex gap-3 mt-4">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Our Locations</h4>
+          <h5 class="location-title">Himayatnagar</h5>
+          <p class="location-address">301, 3rd Floor, Sagarview Building,<br>Liberty Rd, Gagan Mahal, Domalguda,<br>Himayatnagar, Hyderabad, Telangana 500029</p>
+          <h5 class="location-title">Dilsukhnagar</h5>
+          <p class="location-address">1st Floor, Vanijya Vihar,<br>Above Airtel office, Dilsukhnagar,<br>Hyderabad, Telangana 500029</p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Contact Info</h4>
+          <div class="contact-item">
+            <i class="fas fa-phone-alt contact-icon"></i>
+            <div>
+              <p class="contact-label mb-1">Head Office</p>
+              <a href="tel:09666607505" class="contact-link">096666 07505</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone-alt contact-icon"></i>
+            <div>
+              <p class="contact-label mb-1">Branch Office</p>
+              <a href="tel:09291430931" class="contact-link">092914 30931</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope contact-icon"></i>
+            <div>
+              <p class="contact-label mb-1">Email</p>
+              <a href="mailto:info@manacinfotech.com" class="contact-link">info@manacinfotech.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-globe contact-icon"></i>
+            <div>
+              <p class="contact-label mb-1">Website</p>
+              <a href="https://www.manacinfotech.com" class="contact-link">www.manacinfotech.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="quick-links">
+            <li><a href="#" class="quick-link">Home</a></li>
+            <li><a href="#" class="quick-link">Courses</a></li>
+            <li><a href="#" class="quick-link">Projects</a></li>
+            <li><a href="#" class="quick-link">Services</a></li>
+            <li><a href="#" class="quick-link">Placements</a></li>
+            <li><a href="#" class="quick-link">About Us</a></li>
+            <li><a href="#" class="quick-link">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 || MANAC INFOTECH PVT LTD || All Rights Reserved</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      const icon = menuBtn.querySelector('i');
+      if (mobileMenu.classList.contains('hidden')) {
+        icon.setAttribute('data-lucide', 'menu');
+      } else {
+        icon.setAttribute('data-lucide', 'x');
+      }
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

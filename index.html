@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANAC INFOTECH PVT LTD - IT Training Institute</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation Bar -->
+    <nav id="navbar" class="navbar">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <div class="logo">
+                    <img 
+  src="manaclogo.png" 
+  alt="Manac Infotech Logo" 
+  class="site-logo object-contain mr-3">
+                </div>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="desktop-menu">
+                <a href="index.html" class="nav-item" data-page="home">Home</a>
+                <a href="courses.html" class="nav-item" data-page="courses">Courses</a>
+                <a href="projects.html" class="nav-item" data-page="projects">Projects</a>
+                <a href="services.html" class="nav-item" data-page="services">Services</a>
+                                <a href="placements.html" class="nav-item" data-page="placements">Placements</a>
+                                                <a href="aboutus.html" class="nav-item" data-page="about">About Us</a>
+                <a href="testimonials.html" class="nav-item" data-page="testimonials">Testimonials</a>
+                <a href="contactus.html" class="nav-item" data-page="contact">Contact Us</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="mobile-menu-button">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-3">
+                <a href="#" class="nav-item" data-page="home">Home</a>
+                <a href="#" class="nav-item" data-page="about">About Us</a>
+                <a href="#" class="nav-item" data-page="services">Services</a>
+                <a href="#" class="nav-item" data-page="courses">Courses</a>
+                <a href="#" class="nav-item" data-page="projects">Projects</a>
+                <a href="#" class="nav-item" data-page="placements">Placements</a>
+                <a href="#" class="nav-item" data-page="contact">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="content" class="min-h-screen">
+        <!-- Home Page (Default) -->
+        <div id="home-page" class="page-content">
+
+<style>
+    html, body {
+  width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================
+   🌊 WAVE ANIMATION
+========================= */
+.parallax > use {
+  animation: move-forever 25s cubic-bezier(.55,.5,.45,.5) infinite;
+}
+.parallax > use:nth-child(1) { animation-delay: -2s; animation-duration: 7s; }
+.parallax > use:nth-child(2) { animation-delay: -3s; animation-duration: 10s; }
+.parallax > use:nth-child(3) { animation-delay: -4s; animation-duration: 13s; }
+.parallax > use:nth-child(4) { animation-delay: -5s; animation-duration: 20s; }
+@keyframes move-forever {
+  0% {
+    transform: translate3d(-60px, 0, 0);
+  }
+  100% {
+    transform: translate3d(60px, 0, 0);
+  }
+}
+
+/* =========================
+   🔥 TEXT TRANSITION
+========================= */
+/* 🔥 Text fade exactly like image */
+#infoBox {
+  transition: opacity 1s ease;
+  opacity: 1;
+}
+
+.text-fade-out {
+  opacity: 0;
+}
+
+.text-fade-in {
+  opacity: 1;
+}
+
+/* =========================
+   🖼️ HERO IMAGE
+========================= */
+#heroSlide {
+  width: 520px;
+  max-width: 100%;
+  border-radius: 16px;
+  transition: opacity 1s ease;
+}
+
+/* =========================
+   📱 RESPONSIVE
+========================= */
+@media (max-width: 1024px) {
+  .hero-section {
+    padding: 0 6% !important;
+  }
+  #heroSlide {
+    width: 420px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    flex-direction: column !important;
+    text-align: center !important;
+    height: auto !important;
+    padding: 60px 6% !important;
+  }
+
+  #heroSlide {
+    width: 90% !important;
+    margin-top: 30px;
+  }
+
+  h1 {
+    font-size: 28px !important;
+  }
+
+  p {
+    font-size: 16px !important;
+  }
+
+  /* 🌊 SHORT WAVES */
+  .waves {
+    height: 60px !important;
+    min-height: 60px !important;
+    max-height: 60px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 24px !important;
+  }
+
+ .waves {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  display: block;
+}
+
+}
+
+.testimonials-section {
+    padding: clamp(60px, 8vh, 100px) 5vw;
+    background: var(--bg);
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-title {
+    font-family: 'Reenie Beanie', cursive;
+    font-size: clamp(4rem, 9vw, 7.5rem);
+    line-height: 0.85;
+    color: var(--blue-accent);
+    text-align: center;
+    margin-bottom: 1rem;
+    transform: rotate(-1.5deg);
+  }
+
+  .section-subtitle {
+    font-family: 'Patrick Hand', cursive;
+    font-size: clamp(1.3rem, 3.5vw, 1.9rem);
+    color: var(--ink-light);
+    text-align: center;
+    opacity: 0.9;
+    max-width: 680px;
+    margin: 0 auto 3rem;
+    transform: rotate(1.2deg);
+  }
+
+  .group-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: clamp(1.8rem, 3.5vw, 2.5rem);
+    padding: 1.5rem 0;
+    min-height: 70vh;
+    transition: opacity 3s ease-in-out;
+  }
+
+  .handwritten-note {
+    position: relative;
+    width: clamp(340px, 50%, 520px);
+    min-height: clamp(160px, 22vh, 240px);         /* much shorter */
+    padding: clamp(3.5rem, 5vw, 4.2rem) 2.4rem 2rem; /* significantly less padding */
+    background: var(--paper);
+    background-image: 
+      radial-gradient(circle at 3px 3px, rgba(191,219,254,0.25) 1px, transparent 0),
+      linear-gradient(transparent 96%, #e9f5ff 96%);
+    background-size: 20px 20px, 100% 26px;
+    border-radius: 20px 46px 18px 42px;
+    border: 1.6px solid rgba(96,165,250,0.09);
+    box-shadow: 0 14px 40px var(--shadow);
+    opacity: 0;
+    transform: scale(0.92) translateY(50px) rotate(var(--tilt, 0deg));
+    transition: transform 2.5s cubic-bezier(0.34,1.56,0.64,1.3), opacity 2.5s ease, box-shadow 2.5s ease;
+    pointer-events: auto;
+    overflow: hidden;
+    display: none;
+  }
+
+  .handwritten-note.active {
+    display: block;
+    opacity: 0.97;
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+
+  .handwritten-note:hover {
+    transform: scale(1.05) translateY(-16px) rotate(var(--hover-tilt, 2deg)) !important;
+    box-shadow: 0 24px 64px rgba(59,130,246,0.20);
+  }
+
+  .photo-pin {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(90px, 25vw, 110px);
+    height: clamp(90px, 25vw, 110px);
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid var(--paper);
+    box-shadow: 0 10px 36px var(--blue-glow);
+    z-index: 2;
+  }
+
+  .photo-pin img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.4s ease;
+  }
+
+  .handwritten-note:hover .photo-pin img {
+    transform: scale(1.12) rotate(3deg);
+  }
+
+  .handwritten-text {
+    font-size: clamp(1.1rem, 2.8vw, 1.28rem);
+    line-height: 1.8;
+    color: var(--ink);
+    position: relative;
+    white-space: pre-wrap;
+    margin-top: 78px;                      /* adjusted for smaller photo & card */
+    min-height: 140px;                     /* much shorter text area */
+  }
+
+  .signature {
+    font-family: 'Reenie Beanie', cursive;
+    font-size: clamp(2.4rem, 5.5vw, 3rem);
+    color: blue;
+    text-align: right;
+    margin-top: 1.4rem;
+    transform: rotate(-6deg);
+    display: block;
+  }
+
+  .position {
+    font-family: 'Patrick Hand', cursive;
+    font-size: clamp(1.05rem, 2.8vw, 1.22rem);
+    color: var(--ink-light);
+    text-align: right;
+    margin-top: 0.4rem;
+  }
+
+  .company { color: var(--blue-accent); font-weight: 600; }
+
+  /* Different handwriting per person */
+  .handwritten-note:nth-child(1) .handwritten-text { font-family: 'Caveat', cursive; font-weight: 500; }
+  .handwritten-note:nth-child(2) .handwritten-text { font-family: 'Patrick Hand', cursive; font-size: 1.3rem; letter-spacing: 0.05em; }
+  .handwritten-note:nth-child(3) .handwritten-text { font-family: 'Reenie Beanie', cursive; font-size: 1.32rem; }
+  .handwritten-note:nth-child(4) .handwritten-text { font-family: 'Dancing Script', cursive; font-weight: 400; font-size: 1.26rem; }
+  .handwritten-note:nth-child(5) .handwritten-text { font-family: 'Caveat', cursive; font-weight: 700; }
+  .handwritten-note:nth-child(6) .handwritten-text { font-family: 'Patrick Hand', cursive; font-size: 1.31rem; }
+  .handwritten-note:nth-child(7) .handwritten-text { font-family: 'Reenie Beanie', cursive; font-size: 1.34rem; }
+  .handwritten-note:nth-child(8) .handwritten-text { font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 1.28rem; }
+  .handwritten-note:nth-child(9) .handwritten-text { font-family: 'Caveat', cursive; letter-spacing: 0.04em; }
+  .handwritten-note:nth-child(10) .handwritten-text { font-family: 'Patrick Hand', cursive; font-size: 1.29rem; }
+
+  /* Responsive group sizing */
+  @media (min-width: 1200px) {
+    .group-wrapper { flex-wrap: nowrap; justify-content: space-between; }
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .group-wrapper { justify-content: space-around; }
+  }
+
+  @media (max-width: 767px) {
+    .group-wrapper { flex-direction: column; align-items: center; }
+  }
+
+  @media (max-width: 600px) {
+    .handwritten-note {
+      padding: 2.4rem 1.8rem 1.8rem;
+      min-height: 320px;
+    }
+    .photo-pin { width: 90px; height: 90px; top: 14px; }
+    .signature { font-size: 2.7rem; }
+  }
+  body {
+  background: linear-gradient(
+    135deg,
+    #f0f9ff,  /* Very light sky blue */
+    #e0f2fe,  /* Soft light blue */
+    #cffafe   /* Subtle cyan tint */
+  );
+  background-size: 200% 200%;
+  animation: gradientFade 20s ease infinite;
+  min-height: 100vh;
+}
+
+@keyframes gradientFade {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+ : 100% { background-position: 0% 50%; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ⭐ HERO HEADER -->
+ <div style="
+  position:relative;
+  background:linear-gradient(60deg,rgba(84,58,183,1)0%,rgba(0,172,193,1)100%);
+  color:white;
+  overflow:hidden;
+  width:100%;
+">
+
+
+  <!-- 🔁 HERO CONTENT -->
+  <div class="hero-section"
+    style="height:65vh;display:flex;justify-content:space-between;align-items:center;padding:0 10%;">
+
+    <!-- LEFT CONTENT -->
+    <div id="infoBox" class="fade-in">
+      <h1 id="title" style="font-size:42px;font-family:Lato;margin-bottom:10px;">
+        Projects
+      </h1>
+      <p id="description" style="font-size:18px;font-family:Lato;line-height:1.6;max-width:500px;">
+        Real-time projects built with Java, Python, Full-stack Development, ML, Web & App Development.
+      </p>
+      
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div style="display:flex;justify-content:center;width:45%;">
+      <img id="heroSlide"
+        src="project.png"
+        alt="Hero Image">
+    </div>
+
+  </div>
+
+  <!-- 🌊 WAVES -->
+  <svg class="waves"
+    style="width:100%;height:15vh;min-height:100px;max-height:150px;margin-bottom:-7px;"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28" preserveAspectRatio="none">
+    <defs>
+      <path id="gentle-wave"
+        d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"/>
+    </defs>
+    <g class="parallax">
+      <use href="#gentle-wave" x="48" fill="rgba(255,255,255,0.7)"/>
+      <use href="#gentle-wave" x="48" y="3" fill="rgba(255,255,255,0.5)"/>
+      <use href="#gentle-wave" x="48" y="5" fill="rgba(255,255,255,0.3)"/>
+      <use href="#gentle-wave" x="48" y="7" fill="#fff"/>
+    </g>
+  </svg>
+
+</div>
+<script>
+const slides = [
+  {
+    title: "Internships",
+    desc: "Gain real corporate exposure with internship programmes, assignments, and placement guidance.",
+    img: "intern.png",
+    link: "internships.html"  // ← MODIFY THIS
+  },
+  {
+    title: "Projects",
+    desc: "Real-time projects built with Java, Python, Full-stack Development, ML, Web & App Development.",
+    img: "project.png",
+    link: "projects.html"     // ← MODIFY THIS
+  },
+  {
+    title: "Courses",
+    desc: "Master skills with hands-on training in Java, Python, Data Science, Web Development and more.",
+    img: "courses.png",
+    link: "courses.html"      // ← MODIFY THIS
+  }
+];
+
+let index = 0;
+
+const image = document.getElementById("heroSlide");
+const infoBox = document.getElementById("infoBox");
+const title = document.getElementById("title");
+const desc = document.getElementById("description");
+
+function changeHeaderSlide() {
+  // 🔥 Fade OUT (IMAGE + TEXT — SAME CODE)
+  image.style.opacity = "0";
+  infoBox.style.opacity = "0";
+
+  setTimeout(() => {
+    index = (index + 1) % slides.length;
+
+    image.src = slides[index].img;
+    title.textContent = slides[index].title;
+    desc.textContent = slides[index].desc;
+
+    // 🔥 Fade IN (IMAGE + TEXT — SAME CODE)
+    image.style.opacity = "1";
+    infoBox.style.opacity = "1";
+
+  }, 1000); // SAME duration as CSS
+}
+
+setInterval(changeHeaderSlide, 4000);
+</script>
+
+            
+            <!-- Home Content -->
+            <div class="container mx-auto px-4 pb-12">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">Why Choose MANAC INFOTECH?</h2>
+                    <p class="text-gray-600 max-w-3xl mx-auto">We provide industry-relevant IT training with hands-on projects, expert faculty, and guaranteed placements to launch your tech career.</p>
+                </div>
+                
+                <!-- Preview Sections -->
+                <div class="space-y-16">
+                      <!-- Services Preview -->
+                    <section>
+                        <div class="flex justify-center items-center mb-6">
+                             <h1 class="text-3xl md:text-4xl font-bold text-blue-700">
+                Our Services
+            </h1>
+  
+</div>
+
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <!-- Training Service -->
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <i class="fas fa-chalkboard-teacher text-blue-600 text-2xl"></i>
+                                </div>
+                                <h4 class="service-title">Training</h4>
+                                <p class="service-description">Industry-relevant IT courses with hands-on practice.</p>
+                            </div>
+                            <!-- Projects Service -->
+                        <div class="service-card">
+                            <div class="service-icon">
+                             <i class="fas fa-project-diagram text-blue-600 text-2xl"></i>
+                                          </div>
+                            <h4 class="service-title">Projects</h4>
+                         <p class="service-description">
+                            Real-world project experience with industry mentorship.
+                               </p>
+                           </div>
+                           
+                            <!-- Internships Service -->
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <i class="fas fa-briefcase text-blue-600 text-2xl"></i>
+                                </div>
+                                <h4 class="service-title">Internships</h4>
+                                <p class="service-description">Real-world project experience with industry mentorship.</p>
+                            </div>
+                            
+                            
+                            
+                            <!-- Placements Service -->
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <i class="fas fa-user-tie text-blue-600 text-2xl"></i>
+                                </div>
+                                <h4 class="service-title">Placements</h4>
+                                <p class="service-description">100% placement assistance with top IT companies.</p>
+                            </div>
+                        </div>
+            <div class="flex justify-center mt-6">
+                                         <a href="services.html" class="view-more-btn">
+        View More <i class="fas fa-arrow-right"></i>
+      </a>
+                                      
+</div>`</section>
+ <!-- Courses Preview -->
+      
+
+    <section class="max-w-7xl mx-auto px-4">
+        <div class="flex justify-center items-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-blue-700">
+                Our Courses
+            </h1>
+        </div>
+
+        <!-- Responsive Grid: 1 column on mobile, 2 on tablet, 4 on desktop -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Java Course -->
+            <div class="card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <div class="card-icon bg-blue-100 p-6 flex justify-center">
+                    <i class="fab fa-java text-blue-600 text-5xl"></i>
+                </div>
+                <div class="p-6 text-center">
+                    <h4 class="card-title text-xl font-semibold text-gray-800 mb-3">Java Full Stack</h4>
+                    <p class="card-description text-gray-600 text-sm mb-4">
+                        Comprehensive Java training with Spring Boot, Hibernate, and frontend technologies.
+                    </p>
+                    <a href="#" class="card-link text-blue-600 font-medium hover:text-blue-800 transition-colors">
+                        Learn More →
+                    </a>
+                </div>
+            </div>
+
+            <!-- Python Course -->
+            <div class="card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <div class="card-icon bg-blue-100 p-6 flex justify-center">
+                    <i class="fab fa-python text-blue-600 text-5xl"></i>
+                </div>
+                <div class="p-6 text-center">
+                    <h4 class="card-title text-xl font-semibold text-gray-800 mb-3">Python & Data Science</h4>
+                    <p class="card-description text-gray-600 text-sm mb-4">
+                        Master Python, Data Analysis, Machine Learning, and AI with real-world projects.
+                    </p>
+                    <a href="#" class="card-link text-blue-600 font-medium hover:text-blue-800 transition-colors">
+                        Learn More →
+                    </a>
+                </div>
+            </div>
+
+            <!-- Cloud Course -->
+            <div class="card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <div class="card-icon bg-blue-100 p-6 flex justify-center">
+                    <i class="fas fa-cloud text-blue-600 text-5xl"></i>
+                </div>
+                <div class="p-6 text-center">
+                    <h4 class="card-title text-xl font-semibold text-gray-800 mb-3">Cloud Computing</h4>
+                    <p class="card-description text-gray-600 text-sm mb-4">
+                        AWS, Azure, and Google Cloud training with certification guidance.
+                    </p>
+                    <a href="#" class="card-link text-blue-600 font-medium hover:text-blue-800 transition-colors">
+                        Learn More →
+                    </a>
+                </div>
+            </div>
+
+            <!-- Web Dev Course -->
+            <div class="card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <div class="card-icon bg-blue-100 p-6 flex justify-center">
+                    <i class="fas fa-laptop-code text-blue-600 text-5xl"></i>
+                </div>
+                <div class="p-6 text-center">
+                    <h4 class="card-title text-xl font-semibold text-gray-800 mb-3">Web Development</h4>
+                    <p class="card-description text-gray-600 text-sm mb-4">
+                        Full stack web development with React, Node.js, MongoDB, and modern frameworks.
+                    </p>
+                    <a href="#" class="card-link text-blue-600 font-medium hover:text-blue-800 transition-colors">
+                        Learn More →
+                    </a>
+                </div>
+            </div>
+            </div>
+               <div class="flex justify-center mt-6">
+                                         <a href="courses.html" class="view-more-btn">
+        View More <i class="fas fa-arrow-right"></i>
+      </a>
+                                      
+</div>`
+    </section>
+
+
+<!-- Project Categories Section (NO background - transparent) -->
+<section class="container mx-auto px-4 py-16">
+  <div class="text-center mb-12">
+      <div class="flex justify-center items-center mb-6">
+   <h1 class="text-3xl md:text-4xl font-bold text-blue-700">
+                Projects
+            </h1>
+</div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+    <!-- Java Projects -->
+    <div class="text-center p-8 bg-white rounded-3xl shadow-xl hover:shadow-2xl transition transform hover:-translate-y-3">
+      <div class="w-24 h-24 bg-gradient-to-br from-orange-500 to-red-500 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+        <i class="fas fa-code text-4xl text-white"></i>
+      </div>
+      <h3 class="text-2xl font-bold mb-3">Java Projects</h3>
+      <p class="text-gray-600">Enterprise-level apps, web services & Android development</p>
+    </div>
+
+    <!-- Python Projects -->
+    <div class="text-center p-8 bg-white rounded-3xl shadow-xl hover:shadow-2xl transition transform hover:-translate-y-3">
+      <div class="w-24 h-24 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+        <i class="fas fa-code text-4xl text-white"></i>
+      </div>
+      <h3 class="text-2xl font-bold mb-3">Python Projects</h3>
+      <p class="text-gray-600">Data analysis, automation, AI & web applications</p>
+    </div>
+
+    <!-- Machine Learning -->
+    <div class="text-center p-8 bg-white rounded-3xl shadow-xl hover:shadow-2xl transition transform hover:-translate-y-3">
+      <div class="w-24 h-24 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+        <i class="fas fa-brain text-4xl text-white"></i>
+      </div>
+      <h3 class="text-2xl font-bold mb-3">Machine Learning</h3>
+      <p class="text-gray-600">Predictive models, classification & intelligent systems</p>
+    </div>
+
+    <!-- Cloud Computing -->
+    <div class="text-center p-8 bg-white rounded-3xl shadow-xl hover:shadow-2xl transition transform hover:-translate-y-3">
+      <div class="w-24 h-24 bg-gradient-to-br from-sky-500 to-blue-600 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+        <i class="fas fa-cloud text-4xl text-white"></i>
+      </div>
+      <h3 class="text-2xl font-bold mb-3">Cloud Computing</h3>
+      <p class="text-gray-600">AWS, Azure & GCP solutions with serverless architecture</p>
+    </div>
+  </div>
+
+  <div class="text-center mt-12">
+    <a href="projects.html" class="inline-flex items-center bg-blue-600 text-white font-semibold text-lg px-8 py-4 rounded-full hover:bg-blue-700 transition">
+      View More <i class="fas fa-arrow-right ml-3"></i>
+    </a>
+  </div>
+</section>
+
+
+
+
+
+
+
+                    <!-- Placements Preview -->
+                    <section>
+                                                    <div class="flex justify-center items-center mb-6">
+    <h1 class="text-3xl md:text-4xl font-bold text-blue-700">
+                Recent Placements
+            </h1>
+</div>
+                        <div class="placement-stats">
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                                <div class="stat-item">
+                                    <div class="stat-number">450+</div>
+                                    <p class="stat-label">Students Placed</p>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">85+</div>
+                                    <p class="stat-label">Companies Visited</p>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">6.5 LPA</div>
+                                    <p class="stat-label">Highest Package</p>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">100%</div>
+                                    <p class="stat-label">Placement Assistance</p>
+                                </div>
+                            </div>
+                            <div class="text-center mt-8">
+                                <a href="placements.html" class="placement-btn" data-page="placements">View Placement Records</a>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <section class="testimonials-section">
+
+  <div class="hero">
+    <h1 class="title" style="font-size: 2.5rem;color:  #2563eb" ><strong> Our Students Say</strong></h1>
+    <p class="subtitle"></p>
+  </div>
+
+  <div class="notes-wrapper">
+    <div class="group-wrapper"></div>
+  </div>
+
+</section>
+
+<audio id="penSound" preload="auto">
+  <source src="https://freesound.org/data/previews/265/265995_2050409-lq.mp3" type="audio/mpeg">
+</audio>
+   
+        
+        <!-- Other pages will be loaded here dynamically -->
+        <div id="page-container"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="footer-logo">
+                            <span class="text-white font-bold text-xl">M</span>
+                        </div>
+                        <h3 class="footer-company-name">MANAC INFOTECH PVT LTD</h3>
+                    </div>
+                    <p class="footer-description">Leading IT training institute with industry-relevant courses and 100% placement assistance.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Addresses -->
+                <div>
+                    <h4 class="footer-heading">Our Locations</h4>
+                    <div class="mb-6">
+                        <h5 class="location-title">Himayatnagar</h5>
+                        <p class="location-address">301, 3rd Floor, Sagarview Building,<br>Liberty Rd, Gagan Mahal, Domalguda,<br>Himayatnagar, Hyderabad, Telangana 500029</p>
+                    </div>
+                    <div>
+                        <h5 class="location-title">Dilsukhnagar</h5>
+                        <p class="location-address">1st Floor, Vanijya Vihar,<br>Above Airtel office, Dilsukhnagar,<br>Hyderabad, Telangana 500029</p>
+                    </div>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h4 class="footer-heading">Contact Info</h4>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt contact-icon"></i>
+                            <div>
+                                <p class="contact-label">Head Office</p>
+                                <a href="tel:09666607505" class="contact-link">096666 07505</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt contact-icon"></i>
+                            <div>
+                                <p class="contact-label">Branch Office</p>
+                                <a href="tel:09291430931" class="contact-link">092914 30931</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope contact-icon"></i>
+                            <div>
+                                <p class="contact-label">Email</p>
+                                <a href="mailto:info@manacinfotech.com" class="contact-link">info@manacinfotech.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-globe contact-icon"></i>
+                            <div>
+                                <p class="contact-label">Website</p>
+                                <a href="https://www.manacinfotech.com" class="contact-link">www.manacinfotech.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="quick-links">
+                        <li><a href="index.html" class="quick-link" data-page="home">Home</a></li>
+                        <li><a href="courses.html" class="quick-link" data-page="courses">Courses</a></li>
+                        <li><a href="projects.html" class="quick-link" data-page="projects">Projects</a></li>
+                        <li><a href="services.html" class="quick-link" data-page="services">Services</a></li>
+                        <li><a href="projects.html" class="quick-link" data-page="placements">Placements</a></li>
+                                                <li><a href="aboutus.html" class="quick-link" data-page="placements">About Us</a></li>
+                        <li><a href="contactus.html" class="quick-link" data-page="contact">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2023 || MANAC INFOTECH PVT LTD || All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- JavaScript Files -->
+     <script>
+        // 10 student reviews (same as before)
+const reviews = [
+  {
+    text: "I was really nervous about interviews… but every mock session felt like the real thing. Daily practice, patient teachers, group discussions — it all added up. Three months later I was signing my Capgemini offer letter. Still feels like a dream sometimes.",
+    signature: "Akshay Reddy",
+    position: "Software Engineer @ Capgemini",
+    photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    text: "They didn’t just teach coding — they taught how to think like a developer. Real apps every week, instant feedback, learning to explain my work… it changed everything. Infosys feels like home now. Forever grateful.",
+    signature: "Priya Sharma",
+    position: "Full Stack Developer @ Infosys",
+    photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    text: "I used to panic on timed rounds. Now I stay calm and think clearly. Timed contests, peer reviews, detailed explanations — it built real muscle memory. Amazon offer still gives me goosebumps. Thank you.",
+    signature: "Vikram Singh",
+    position: "SDE-1 @ Amazon",
+    photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    text: "I got three offers — chose Deloitte because I finally knew how to talk about my journey with confidence. The storytelling workshops, body language tips, mock HR rounds… they changed how I present myself. This place gave me more than tech skills.",
+    signature: "Neha Mehta",
+    position: "Consultant @ Deloitte",
+    photo: "https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    text: "The placement team really understood what companies want. Resume tweaks, LinkedIn optimization, project portfolio reviews — everything was spot on. Landed at Tech Mahindra with confidence.",
+    signature: "Rahul Verma",
+    position: "Associate Consultant @ Tech Mahindra",
+    photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    text: "From zero to hero in data structures & algorithms. The doubt sessions were endless and patient. Cognizant offer came as a sweet surprise after months of hard work.",
+    signature: "Ananya Gupta",
+    position: "Software Developer @ Cognizant",
+    photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    text: "The soft skills training was underrated but powerful. Body language, storytelling, confidence building — it made me shine in HR rounds. Accenture felt like the perfect fit.",
+    signature: "Siddharth Patel",
+    position: "Application Developer @ Accenture",
+    photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    text: "Hands-on cloud projects gave me real exposure. AWS labs, Azure simulations, CI/CD pipelines — Wipro interviewers were impressed. Grateful beyond words.",
+    signature: "Meera Nair",
+    position: "Cloud Associate @ Wipro",
+    photo: "https://images.unsplash.com/photo-1492562080023-ab3db4bfb3a0?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    text: "The mock interviews were brutal — in the best way. They prepared me for every curveball. HCL offer came after 4 rounds. This place truly builds winners.",
+    signature: "Karan Joshi",
+    position: "System Engineer @ HCL",
+    photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    text: "From confusion to clarity in system design. The architecture workshops were gold. Oracle felt like a natural next step. Thank you for believing in us.",
+    signature: "Aisha Khan",
+    position: "Software Engineer @ Oracle",
+    photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&auto=format&fit=crop&q=80"
+  }
+];
+
+// Pen sound
+const penAudio = document.getElementById('penSound') || new Audio('https://freesound.org/data/previews/265/265995_2050409-lq.mp3');
+penAudio.volume = 0.35;
+
+// Group wrapper
+const groupWrapper = document.querySelector('.group-wrapper');
+
+// Get group size
+function getGroupSize() {
+  if (window.innerWidth >= 1200) return 3;
+  if (window.innerWidth >= 768) return 2;
+  return 1;
+}
+
+let groupSize = getGroupSize();
+
+// Resize listener
+window.addEventListener('resize', () => {
+  groupSize = getGroupSize();
+});
+
+// Current group index
+let currentGroup = 0;
+
+// Create note
+function createNote(review) {
+  const note = document.createElement('div');
+  note.classList.add('handwritten-note');
+  note.innerHTML = `
+    <div class="photo-pin">
+      <img src="${review.photo}" alt="${review.signature}">
+    </div>
+    <p class="handwritten-text"></p>
+    <div class="signature">${review.signature}</div>
+    <div class="position">${review.position}</div>
+  `;
+  return note;
+}
+
+// Typewrite function
+function typeWrite(textElement, text) {
+  penAudio.play();
+  let i = 0;
+  function typeChar() {
+    if (i < text.length) {
+      textElement.textContent += text.charAt(i);
+      i++;
+      const baseDelay = 45;
+      const variation = Math.random() * 60 - 30;
+      setTimeout(typeChar, baseDelay + variation);
+    } else {
+      penAudio.pause();
+      penAudio.currentTime = 0;
+    }
+  }
+  typeChar();
+}
+
+// Show current group
+function showGroup() {
+  groupWrapper.innerHTML = '';
+  const start = currentGroup * groupSize;
+  const end = Math.min(start + groupSize, reviews.length);
+
+  for (let j = start; j < end; j++) {
+    const note = createNote(reviews[j]);
+    const textElement = note.querySelector('.handwritten-text');
+    groupWrapper.appendChild(note);
+    note.classList.add('active');
+    typeWrite(textElement, reviews[j].text);
+  }
+
+  // After reading time → slow fade out → next group
+  setTimeout(() => {
+    groupWrapper.style.opacity = 0;
+    setTimeout(() => {
+      currentGroup = (currentGroup + 1) % Math.ceil(reviews.length / groupSize);
+      groupWrapper.style.opacity = 1;
+      showGroup();
+    }, 2500);
+  }, 14000 + (groupSize * 3500));
+}
+
+// Start loop
+showGroup();
+
+// Gentle floating
+function floatNotes() {
+  const time = Date.now() * 0.0004;
+  const allNotes = document.querySelectorAll('.handwritten-note');
+  allNotes.forEach((note, i) => {
+    const offset = i * 2.5;
+    const y = Math.sin(time + offset) * 14;
+    const x = Math.cos(time * 0.6 + offset) * 10;
+    const rot = Math.sin(time * 0.3 + offset) * 1.2;
+    note.style.transform = `translate(${x}px, ${y}px) rotate(${rot}deg)`;
+  });
+  requestAnimationFrame(floatNotes);
+}
+
+floatNotes();
+
+     </script>
+    <script src="script.js"></script>
+    <script src="carousel.js"></script>
+    <script src="form-handler.js"></script>
+</body>
+</html>

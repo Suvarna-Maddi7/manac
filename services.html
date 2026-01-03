@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services - MANAC INFOTECH PVT LTD</title>
+  <meta name="description" content="Explore our services including IT Training, Internships, Courses, Placement assistance, Free Mock Tests, Employability Tests, and Workshops at MANAC INFOTECH." />
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'sky-blue': '#0ea5e9',
+            'background': '#f9fafb',
+            'foreground': '#111827',
+            'primary': '#2563eb',
+            'secondary': '#e5e7eb',
+            'muted': '#6b7280',
+            'card': '#ffffff',
+            'border': '#d1d5db',
+          },
+          fontFamily: {
+            heading: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .bg-hero-gradient {
+        @apply bg-gradient-to-b from-blue-900 to-indigo-900;
+      }
+      .shadow-card {
+        @apply shadow-lg;
+      }
+      .shadow-card-hover {
+        @apply shadow-2xl;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-background text-foreground flex flex-col">
+
+  <!-- Fixed Header with Navigation -->
+  <header class="fixed top-0 left-0 right-0 bg-white shadow-md z-50">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+              
+  <img 
+  src="manaclogo.png" 
+  alt="Manac Infotech Logo" 
+  class="site-logo object-contain mr-3" 
+  style="height:60px; width:auto;">
+      
+      <!-- Desktop Navigation -->
+       <nav class="hidden md:flex space-x-8">
+        <a href="index.html" class="text-foreground hover:text-primary transition">Home</a>
+                <a href="courses.html" class="text-foreground hover:text-primary transition">Courses</a>
+                        <a href="projects.html" class="text-foreground hover:text-primary transition">Projects</a>
+                                <a href="services.html" class="text-foreground hover:text-primary transition">Services</a>
+        <a href="placements.html" class="text-foreground hover:text-primary transition">Placements</a>
+        <a href="aboutus.html" class="text-foreground hover:text-primary transition">About Us</a>
+                        <a href="testimonials.html" class="nav-item" data-page="testimonials">Testimonials</a>
+        <a href="contactus.html" class="text-foreground hover:text-primary transition">Contact Us</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden text-primary">
+        <i data-lucide="menu" class="w-8 h-8"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+      <div class="container mx-auto px-4 py-6 flex flex-col space-y-4">
+        <a href="#" class="text-foreground hover:text-primary transition text-lg">Home</a>
+        <a href="#" class="text-foreground hover:text-primary transition text-lg">About Us</a>
+        <a href="#" class="text-foreground hover:text-primary transition text-lg">Services</a>
+        <a href="#" class="text-foreground hover:text-primary transition text-lg">Courses</a>
+        <a href="#" class="text-foreground hover:text-primary transition text-lg">Projects</a>
+        <a href="#" class="text-foreground hover:text-primary transition text-lg">Placements</a>
+        <a href="#" class="text-foreground hover:text-primary transition text-lg">Contact Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-20 flex-grow">
+    <!-- Hero Section -->
+    <section class="bg-hero-gradient py-16 md:py-24 text-white">
+      <div class="container mx-auto px-4 text-center">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 font-heading">
+          Our <span class="text-sky-blue">Services</span>
+        </h1>
+        <p class="text-lg opacity-80 max-w-2xl mx-auto">
+          Complete ecosystem for your IT career development
+        </p>
+      </div>
+    </section>
+
+    <!-- Services Grid (Now 7 services in responsive layout) -->
+    <section class="py-16 md:py-24 bg-gray-100">
+      <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Service 1: Training -->
+          <div class="group bg-card rounded-2xl p-8 shadow-card hover:shadow-card-hover transition-all duration-300 border border-border/50">
+            <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="graduation-cap" class="w-8 h-8 text-white"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-3 group-hover:text-primary transition-colors font-heading">Training</h3>
+            <p class="text-muted mb-6">
+              Industry-expert led training programs designed to make you job-ready with hands-on practical experience.
+            </p>
+            <ul class="space-y-3 mb-6">
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Expert faculty</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Hands-on training</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Real-time projects</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Certification</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Lifetime resources</li>
+            </ul>
+            <a href="#contact"><button class="w-full border border-border py-3 rounded-md flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition font-medium">
+              Get Started <i data-lucide="arrow-right" class="w-4 h-4 group-hover/btn:translate-x-1 transition-transform"></i>
+            </button></a>
+          </div>
+
+          <!-- Service 2: Internships -->
+          <div class="group bg-card rounded-2xl p-8 shadow-card hover:shadow-card-hover transition-all duration-300 border border-border/50">
+            <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="briefcase" class="w-8 h-8 text-white"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-3 group-hover:text-primary transition-colors font-heading">Internships</h3>
+            <p class="text-muted mb-6">Real-world work experience with live projects and mentorship.</p>
+            <ul class="space-y-3 mb-6">
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> 3-6 months programs</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Live projects</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Industry mentorship</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Completion certificate</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Recommendation letter</li>
+            </ul>
+            <a href="#contact"><button class="w-full border border-border py-3 rounded-md flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition font-medium">
+              Get Started <i data-lucide="arrow-right" class="w-4 h-4 group-hover/btn:translate-x-1 transition-transform"></i>
+            </button></a>
+          </div>
+
+          <!-- Service 3: Courses -->
+          <div class="group bg-card rounded-2xl p-8 shadow-card hover:shadow-card-hover transition-all duration-300 border border-border/50">
+            <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="book-open" class="w-8 h-8 text-white"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-3 group-hover:text-primary transition-colors font-heading">Courses</h3>
+            <p class="text-muted mb-6">Comprehensive courses from basic to advanced levels.</p>
+            <ul class="space-y-3 mb-6">
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> 15+ technical courses</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Flexible timings</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Online & offline</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Updated curriculum</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Practice assignments</li>
+            </ul>
+            <a href="#contact"><button class="w-full border border-border py-3 rounded-md flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition font-medium">
+              Get Started <i data-lucide="arrow-right" class="w-4 h-4 group-hover/btn:translate-x-1 transition-transform"></i>
+            </button></a>
+          </div>
+
+          <!-- Service 4: Placements -->
+          <div class="group bg-card rounded-2xl p-8 shadow-card hover:shadow-card-hover transition-all duration-300 border border-border/50">
+            <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="users" class="w-8 h-8 text-white"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-3 group-hover:text-primary transition-colors font-heading">Placements</h3>
+            <p class="text-muted mb-6">Dedicated support to land your dream job.</p>
+            <ul class="space-y-3 mb-6">
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> 100% assistance</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Resume workshops</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Mock interviews</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Soft skills training</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Company tie-ups</li>
+            </ul>
+            <a href="#contact"><button class="w-full border border-border py-3 rounded-md flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition font-medium">
+              Get Started <i data-lucide="arrow-right" class="w-4 h-4 group-hover/btn:translate-x-1 transition-transform"></i>
+            </button></a>
+          </div>
+
+          <!-- Service 5: Free Mock Tests -->
+          <div class="group bg-card rounded-2xl p-8 shadow-card hover:shadow-card-hover transition-all duration-300 border border-border/50">
+            <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="file-question" class="w-8 h-8 text-white"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-3 group-hover:text-primary transition-colors font-heading">Free Mock Tests</h3>
+            <p class="text-muted mb-6">Practice with unlimited free mock tests to ace technical interviews.</p>
+            <ul class="space-y-3 mb-6">
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Topic-wise tests</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Full-length mocks</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Detailed solutions</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Performance analytics</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Completely free</li>
+            </ul>
+            <a href="#contact"><button class="w-full border border-border py-3 rounded-md flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition font-medium">
+              Start Practicing <i data-lucide="arrow-right" class="w-4 h-4 group-hover/btn:translate-x-1 transition-transform"></i>
+            </button></a>
+          </div>
+
+          <!-- Service 6: Employability Test -->
+          <div class="group bg-card rounded-2xl p-8 shadow-card hover:shadow-card-hover transition-all duration-300 border border-border/50">
+            <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="target" class="w-8 h-8 text-white"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-3 group-hover:text-primary transition-colors font-heading">Employability Test</h3>
+            <p class="text-muted mb-6">Assess your job readiness with our comprehensive employability evaluation.</p>
+            <ul class="space-y-3 mb-6">
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Technical skills assessment</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Aptitude & reasoning</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Communication evaluation</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Detailed report</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Improvement suggestions</li>
+            </ul>
+            <a href="#contact"><button class="w-full border border-border py-3 rounded-md flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition font-medium">
+              Take Test <i data-lucide="arrow-right" class="w-4 h-4 group-hover/btn:translate-x-1 transition-transform"></i>
+            </button></a>
+          </div>
+
+          <!-- Service 7: Workshops -->
+          <div class="group bg-card rounded-2xl p-8 shadow-card hover:shadow-card-hover transition-all duration-300 border border-border/50">
+            <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="presentation" class="w-8 h-8 text-white"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-3 group-hover:text-primary transition-colors font-heading">Workshops</h3>
+            <p class="text-muted mb-6">Hands-on workshops on trending technologies and tools.</p>
+            <ul class="space-y-3 mb-6">
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Latest technologies</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Expert-led sessions</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Interactive learning</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Certificates provided</li>
+              <li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" class="w-4 h-4 text-primary flex-shrink-0"></i> Weekend batches</li>
+            </ul>
+            <a href="#contact"><button class="w-full border border-border py-3 rounded-md flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition font-medium">
+              Join Workshop <i data-lucide="arrow-right" class="w-4 h-4 group-hover/btn:translate-x-1 transition-transform"></i>
+            </button></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer bg-gray-900 text-white">
+    <div class="container mx-auto px-4 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <!-- Company Info -->
+        <div>
+          <div class="flex items-center mb-4">
+            <div class="footer-logo">
+              <i data-lucide="code" class="w-6 h-6 text-white"></i>
+            </div>
+            <div class="footer-company-name">MANAC INFOTECH</div>
+          </div>
+          <p class="footer-description">
+            Empowering careers through quality IT education, practical training, and guaranteed placement support.
+          </p>
+          <div class="social-icons mt-6">
+            <a href="#" class="social-icon"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+            <a href="#" class="social-icon"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+            <a href="#" class="social-icon"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+            <a href="#" class="social-icon"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="quick-links">
+            <li><a href="#" class="quick-link">Home</a></li>
+            <li><a href="#" class="quick-link">About Us</a></li>
+            <li><a href="#" class="quick-link">Services</a></li>
+            <li><a href="#" class="quick-link">Courses</a></li>
+            <li><a href="#" class="quick-link">Placements</a></li>
+            <li><a href="#" class="quick-link">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div>
+          <h4 class="footer-heading">Contact Info</h4>
+          <div class="contact-info">
+            <div class="contact-item">
+              <i data-lucide="map-pin" class="contact-icon"></i>
+              <div>
+                <div class="contact-label">Location</div>
+                <p class="location-address">Hyderabad, Telangana, India</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i data-lucide="phone" class="contact-icon"></i>
+              <div>
+                <div class="contact-label">Phone</div>
+                <a href="tel:+919876543210" class="contact-link">+91 98765 43210</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i data-lucide="mail" class="contact-icon"></i>
+              <div>
+                <div class="contact-label">Email</div>
+                <a href="mailto:info@manacinfotech.com" class="contact-link">info@manacinfotech.com</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Working Hours / Newsletter (optional) -->
+        <div>
+          <h4 class="footer-heading">Working Hours</h4>
+          <p class="text-gray-400 text-sm">
+            Monday - Saturday: 9:00 AM - 7:00 PM<br>
+            Sunday: Closed
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MANAC INFOTECH PVT LTD. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    lucide.createIcons();
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      const icon = menuBtn.querySelector('i');
+      if (mobileMenu.classList.contains('hidden')) {
+        icon.setAttribute('data-lucide', 'menu');
+      } else {
+        icon.setAttribute('data-lucide', 'x');
+      }
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

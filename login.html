@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - MANAC INFOTECH PVT LTD</title>
+  <meta name="description" content="Login to your MANAC INFOTECH account to access courses, track progress, and manage your learning journey." />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  
+  <!-- Font Awesome for footer -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'sky-blue': '#0ea5e9',
+            'background': '#f9fafb',
+            'foreground': '#111827',
+            'primary': '#2563eb',
+            'muted': '#6b7280',
+            'card': '#ffffff',
+            'border': '#d1d5db',
+            'secondary': '#f3f4f6',
+          },
+          fontFamily: {
+            heading: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .bg-hero-gradient {
+        @apply bg-gradient-to-b from-blue-900 to-indigo-900;
+      }
+      .shadow-card {
+        @apply shadow-lg;
+      }
+      .company-logo-box {
+        width: 50px;
+        height: 50px;
+        background-color: #2563eb;
+        color: white;
+        font-size: 1.5rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        margin-right: 1rem;
+      }
+      .footer-heading {
+        @apply text-lg font-bold text-blue-400 mb-4;
+      }
+      .location-title {
+        @apply font-semibold text-white mt-4 mb-2;
+      }
+      .location-address {
+        @apply text-gray-400 text-sm leading-relaxed;
+      }
+      .contact-item {
+        @apply flex items-start gap-4 mb-4;
+      }
+      .contact-icon {
+        @apply text-blue-400 text-lg mt-1;
+      }
+      .contact-label {
+        @apply text-white font-medium text-sm;
+      }
+      .contact-link {
+        @apply text-gray-400 hover:text-blue-400 transition text-sm;
+      }
+      .quick-links {
+        @apply space-y-2;
+      }
+      .quick-link {
+        @apply text-gray-400 hover:text-blue-400 transition block text-sm;
+      }
+      .social-icons a {
+        @apply w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-white hover:bg-primary transition;
+      }
+      .footer-bottom {
+        @apply border-t border-gray-800 mt-10 pt-6 text-center text-gray-500 text-sm;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-primary/5 via-background to-secondary/30 flex flex-col">
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 bg-white shadow-md z-50">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+              
+  <img 
+  src="manaclogo.png" 
+  alt="Manac Infotech Logo" 
+  class="site-logo object-contain mr-3" 
+  style="height:60px; width:auto;">
+      
+      <nav class="hidden md:flex space-x-8">
+        <a href="#" class="text-foreground hover:text-primary transition">Home</a>
+                <a href="#" class="text-foreground hover:text-primary transition">Courses</a>
+
+        <a href="#" class="text-foreground hover:text-primary transition">About Us</a>
+        <a href="#" class="text-foreground hover:text-primary transition">Services</a>
+        <a href="#" class="text-foreground hover:text-primary transition">Projects</a>
+        <a href="#" class="text-foreground hover:text-primary transition">Placements</a>
+        <a href="#" class="text-foreground hover:text-primary transition">Contact Us</a>
+      </nav>
+
+      <button id="mobile-menu-btn" class="md:hidden text-primary">
+        <i data-lucide="menu" class="w-8 h-8"></i>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+      <div class="container mx-auto px-4 py-6 flex flex-col space-y-4">
+        <a href="#" class="text-foreground hover:text-primary transition text-lg">Home</a>
+        <a href="#" class="text-foreground hover:text-primary transition text-lg">About Us</a>
+        <a href="#" class="text-foreground hover:text-primary transition text-lg">Services</a>
+        <a href="#" class="text-foreground hover:text-primary transition text-lg">Courses</a>
+        <a href="#" class="text-foreground hover:text-primary transition text-lg">Projects</a>
+        <a href="#" class="text-foreground hover:text-primary transition text-lg">Placements</a>
+        <a href="#" class="text-foreground hover:text-primary transition text-lg">Contact Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-20 flex-grow flex items-center justify-center py-16">
+    <div class="container mx-auto px-4">
+      <div class="w-full max-w-md mx-auto">
+        <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-8">
+          <!-- Card Header -->
+          <div class="text-center mb-8">
+            <div class="mx-auto w-16 h-16 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center mb-6">
+              <i data-lucide="graduation-cap" class="w-10 h-10 text-white"></i>
+            </div>
+            <h2 class="text-2xl font-bold mb-2">Welcome Back</h2>
+            <p class="text-muted-foreground">Login to access your learning dashboard</p>
+          </div>
+
+          <!-- Login Form -->
+          <form id="loginForm" class="space-y-5">
+            <div>
+              <label class="block text-sm font-medium mb-2">Email Address</label>
+              <div class="relative">
+                <i data-lucide="mail" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500"></i>
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="Enter your email"
+                  required
+                  class="w-full h-12 pl-11 pr-4 border border-gray-300 rounded-lg focus:border-primary focus:outline-none transition"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium mb-2">Password</label>
+              <div class="relative">
+                <i data-lucide="lock" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500"></i>
+                <input
+                  type="password"
+                  name="password"
+                  id="password"
+                  placeholder="Enter your password"
+                  required
+                  class="w-full h-12 pl-11 pr-12 border border-gray-300 rounded-lg focus:border-primary focus:outline-none transition"
+                />
+                <button type="button" id="togglePassword" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700">
+                  <i data-lucide="eye-off" class="w-5 h-5"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-sm">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" class="rounded border-gray-300" />
+                <span class="text-muted-foreground">Remember me</span>
+              </label>
+              <a href="#" class="text-primary hover:underline">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="w-full bg-primary hover:bg-blue-700 text-white font-bold py-4 rounded-lg transition">
+              Login
+            </button>
+          </form>
+
+          <!-- Divider & Register Link -->
+          <div class="mt-8 text-center">
+            <div class="relative">
+              <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-gray-300"></div>
+              </div>
+              <div class="relative">
+                <span class="bg-white px-4 text-muted-foreground text-sm">Or</span>
+              </div>
+            </div>
+            <p class="mt-6 text-sm text-muted-foreground">
+              Don't have an account? 
+              <a href="#" class="text-primary font-medium hover:underline ml-1">Register Now</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12 mt-auto">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center mb-4">
+            <div class="company-logo-box">M</div>
+            <h3 class="text-xl font-bold">MANAC INFOTECH PVT LTD</h3>
+          </div>
+          <p class="text-gray-400 text-sm">Leading IT training institute with industry-relevant courses and 100% placement assistance.</p>
+          <div class="flex gap-3 mt-4">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Our Locations</h4>
+          <h5 class="location-title">Himayatnagar</h5>
+          <p class="location-address">301, 3rd Floor, Sagarview Building,<br>Liberty Rd, Gagan Mahal, Domalguda,<br>Himayatnagar, Hyderabad, Telangana 500029</p>
+          <h5 class="location-title">Dilsukhnagar</h5>
+          <p class="location-address">1st Floor, Vanijya Vihar,<br>Above Airtel office, Dilsukhnagar,<br>Hyderabad, Telangana 500029</p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Contact Info</h4>
+          <div class="contact-item">
+            <i class="fas fa-phone-alt contact-icon"></i>
+            <div>
+              <p class="contact-label mb-1">Head Office</p>
+              <a href="tel:09666607505" class="contact-link">096666 07505</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone-alt contact-icon"></i>
+            <div>
+              <p class="contact-label mb-1">Branch Office</p>
+              <a href="tel:09291430931" class="contact-link">092914 30931</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope contact-icon"></i>
+            <div>
+              <p class="contact-label mb-1">Email</p>
+              <a href="mailto:info@manacinfotech.com" class="contact-link">info@manacinfotech.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-globe contact-icon"></i>
+            <div>
+              <p class="contact-label mb-1">Website</p>
+              <a href="https://www.manacinfotech.com" class="contact-link">www.manacinfotech.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="quick-links">
+            <li><a href="#" class="quick-link">Home</a></li>
+            <li><a href="#" class="quick-link">Courses</a></li>
+            <li><a href="#" class="quick-link">Projects</a></li>
+            <li><a href="#" class="quick-link">Services</a></li>
+            <li><a href="#" class="quick-link">Placements</a></li>
+            <li><a href="#" class="quick-link">About Us</a></li>
+            <li><a href="#" class="quick-link">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 || MANAC INFOTECH PVT LTD || All Rights Reserved</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      const icon = menuBtn.querySelector('i');
+      if (mobileMenu.classList.contains('hidden')) {
+        icon.setAttribute('data-lucide', 'menu');
+      } else {
+        icon.setAttribute('data-lucide', 'x');
+      }
+      lucide.createIcons();
+    });
+
+    // Password toggle
+    const toggleBtn = document.getElementById('togglePassword');
+    const passwordField = document.getElementById('password');
+    let showPassword = false;
+
+    toggleBtn.addEventListener('click', () => {
+      showPassword = !showPassword;
+      passwordField.type = showPassword ? 'text' : 'password';
+      const icon = toggleBtn.querySelector('i');
+      icon.setAttribute('data-lucide', showPassword ? 'eye' : 'eye-off');
+      lucide.createIcons();
+    });
+
+    // Form submission (demo)
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = e.target.email.value;
+      const password = e.target.password.value;
+      console.log('Login submitted:', { email, password });
+      alert('Login successful! (Demo - no backend)');
+    });
+  </script>
+</body>
+</html>
